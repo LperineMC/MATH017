@@ -1,0 +1,3238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="handbook">
+<title>MATH 017 Module 2 Practice — Linear Relationships, Graphing, and Modeling</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* Handbook palette */
+  --background: #ffffff;
+  --surface-container-low: #f3f2f1;
+  --surface-container: #e8e7e5;
+  --surface-container-high: #dbdad9;
+
+  --on-surface: #0b0c0c;
+  --on-surface-variant: #505a5f;
+
+  --outline: #0b0c0c;
+  --outline-variant: #b1b4b6;
+
+  --primary: #162e51;
+  --on-primary: #ffffff;
+  --primary-container: #d2e2f1;
+  --on-primary-container: #0c2d4a;
+  --secondary: #4c2c92;
+  --tertiary: #1a569e;
+  --error: #d4351c;
+  --on-error: #ffffff;
+
+  /* Data series */
+  --data-1: #1a569e;
+  --data-2: #c75a0a;
+  --data-3: #28a197;
+  --data-4: #4c2c92;
+  --data-context: #b1b4b6;
+
+  /* Fonts */
+  --font-headline: 'Public Sans', sans-serif;
+  --font-body: 'Public Sans', sans-serif;
+  --font-label: 'Public Sans', sans-serif;
+
+  /* Shape */
+  --rounded: 0;
+  --rounded-lg: 0;
+  --rounded-full: 0;
+
+  /* Style effects */
+  --top-index-rule: 6px solid var(--primary);
+  --inset-rule: 5px solid var(--tertiary);
+  --inset-rule-alert: 5px solid var(--data-2);
+  --inset-rule-error: 5px solid var(--error);
+  --inset-rule-positive: 5px solid var(--positive);
+  --button-ground: 0 2px 0 #091526;
+  --button-ground-secondary: 0 2px 0 #858686;
+  --focus-yellow: #ffdd00;
+  --focus-ring: 3px solid var(--focus-yellow);
+  --focus-bar: inset 0 0 0 2px var(--on-surface);
+  --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+  /* Shared semantic & focus tokens */
+  --positive: #00703c;
+  --warning: #8c3d00;
+  --focus: var(--primary);
+
+  /* Type scale (Focused Tool) */
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; margin: 0; padding: 0; }
+header { position: static !important; }
+
+body {
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Masthead / Index Header */
+.index-header {
+  border-top: var(--top-index-rule);
+  border-bottom: 1px solid var(--on-surface);
+  padding: var(--space-sm) 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dept-label {
+  color: var(--primary);
+}
+
+.course-code-tag {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: var(--space-xs) var(--space-sm);
+  font-weight: 700;
+  font-size: var(--label-size);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero-block {
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.hero-block h1 {
+  margin: 0 0 var(--space-xs) 0;
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--display-size);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--on-surface);
+}
+
+.hero-lede {
+  margin: 0;
+  color: var(--on-surface-variant);
+  max-width: 68ch;
+  font-size: var(--subhead-size);
+}
+
+/* Mode Selector Bar */
+.mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 2px solid var(--on-surface);
+}
+
+.mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.mode-tab {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--body-size);
+  border: 2px solid var(--on-surface);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.mode-tab:hover {
+  background: var(--surface-container-low);
+}
+
+.mode-tab[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  box-shadow: var(--button-ground);
+}
+
+.mode-tab:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+  box-shadow: var(--focus-bar);
+}
+
+.level-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-sm);
+}
+
+.field-label {
+  display: block;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--body-size);
+  color: var(--on-surface);
+  margin-bottom: var(--space-xs);
+}
+
+.field-hint {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+
+.select-control {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-sm);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.select-control:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+  box-shadow: var(--focus-bar);
+}
+
+/* Main Workspace Layout */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* Skill Picker Grid (for Targeted Skill Drills) */
+.skill-picker-section {
+  margin-bottom: var(--space-lg);
+}
+
+.section-heading {
+  margin: 0 0 var(--space-sm) 0;
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--headline-size);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+
+.skill-card-btn {
+  text-align: left;
+  min-height: 44px;
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  border: 2px solid var(--outline-variant);
+  border-left: 5px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.skill-card-btn:hover {
+  background: var(--surface-container);
+  border-color: var(--on-surface);
+}
+
+.skill-card-btn.is-active {
+  background: var(--background);
+  border-color: var(--primary);
+  border-left: 5px solid var(--primary);
+}
+
+.skill-card-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+  box-shadow: var(--focus-bar);
+}
+
+.skill-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 var(--space-xs);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 800;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.skill-meta {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.skill-card-title {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+
+/* Progress Strip (Mixed Practice Set) */
+.mixed-progress-panel {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.mixed-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.mixed-step-pill {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 var(--space-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  border: 2px solid var(--on-surface);
+  background: var(--background);
+  color: var(--on-surface);
+  cursor: pointer;
+}
+
+.mixed-step-pill.is-current {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.mixed-step-pill.is-correct {
+  background: var(--positive);
+  color: var(--on-primary);
+  border-color: var(--positive);
+}
+
+.mixed-step-pill.is-wrong {
+  background: var(--error);
+  color: var(--on-error);
+  border-color: var(--error);
+}
+
+.mixed-step-pill:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+  box-shadow: var(--focus-bar);
+}
+
+/* Problem Stage */
+.problem-stage {
+  border-top: 3px solid var(--on-surface);
+  padding-top: var(--space-lg);
+}
+
+.problem-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.problem-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: var(--space-xs) var(--space-sm);
+}
+
+.problem-tier-tag {
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--on-surface-variant);
+}
+
+.problem-prompt {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  margin: 0 0 var(--space-md) 0;
+  max-width: 65ch;
+}
+
+.math-display {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  background: var(--surface-container-low);
+  padding: 0.125rem 0.375rem;
+  border-bottom: 2px solid var(--outline-variant);
+  white-space: nowrap;
+}
+
+.equation-box {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-lg);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.equation-box-sub {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--on-surface-variant);
+  margin-top: var(--space-xs);
+}
+
+.compare-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.compare-model-card {
+  background: var(--surface-container-low);
+  padding: var(--space-md);
+  border-left: 5px solid var(--data-1);
+}
+
+.compare-model-card.is-model-b {
+  border-left-color: var(--data-2);
+}
+
+.compare-model-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+
+.compare-model-eq {
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+
+.compare-model-desc {
+  margin-top: var(--space-xs);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+/* SVG Coordinate / Linear Plot */
+.graph-container {
+  margin-bottom: var(--space-lg);
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  padding: var(--space-md);
+}
+
+.graph-title {
+  margin: 0 0 var(--space-xs) 0;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--on-surface);
+}
+
+.graph-caption {
+  margin: 0 0 var(--space-sm) 0;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+.graph-svg-wrap {
+  width: 100%;
+  min-height: 280px;
+}
+
+.graph-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+}
+
+/* Answer Form Controls */
+.answer-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.subquestion-block {
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.subquestion-block:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  flex: 1 1 180px;
+  max-width: 280px;
+}
+
+.text-input {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-sm);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-input:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+  box-shadow: var(--focus-bar);
+}
+
+.text-input.is-error {
+  border-color: var(--error);
+}
+
+.text-input.is-correct {
+  border-color: var(--positive);
+}
+
+/* Choice Radio Options */
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.choice-option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  border: 2px solid var(--outline);
+  background: var(--background);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.choice-option:hover {
+  background: var(--surface-container-low);
+}
+
+.choice-option input[type="radio"] {
+  margin-top: 3px;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.choice-option input[type="radio"]:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.choice-option.is-selected {
+  background: var(--primary-container);
+  border-color: var(--primary);
+}
+
+.choice-option.is-correct-choice {
+  border-color: var(--positive);
+  border-left-width: 6px;
+}
+
+.choice-option.is-wrong-choice {
+  border-color: var(--error);
+  border-left-width: 6px;
+}
+
+.choice-text {
+  font-size: var(--body-size);
+  line-height: 1.4;
+}
+
+/* Buttons (Handbook grounded) */
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+  margin-top: var(--space-sm);
+}
+
+.button {
+  min-height: 44px;
+  font: 700 1rem/1.2 var(--font-label);
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 0;
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-lg);
+  box-shadow: var(--button-ground);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.button:hover:not(:disabled) {
+  background: var(--on-primary-container);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.button--secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  box-shadow: var(--button-ground-secondary);
+  border: 1px solid var(--outline-variant);
+}
+
+.button--secondary:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+
+.button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+  box-shadow: var(--focus-bar);
+}
+
+.validation-msg {
+  font-weight: 700;
+  color: var(--error);
+  background: var(--background);
+  border-left: var(--inset-rule-error);
+  padding: var(--space-xs) var(--space-md);
+  margin: 0;
+}
+
+/* Diagnostic Feedback Area */
+.feedback-panel {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 2px solid var(--on-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.verdict-banner {
+  padding: var(--space-md) var(--space-lg);
+  border-left: var(--inset-rule-positive);
+  background: var(--surface-container-low);
+}
+
+.verdict-banner.is-incorrect {
+  border-left: var(--inset-rule-error);
+  background: var(--background);
+  border-top: 1px solid var(--outline-variant);
+  border-right: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.verdict-title {
+  margin: 0 0 var(--space-xs) 0;
+  font-weight: 800;
+  font-size: var(--headline-size);
+  color: var(--positive);
+}
+
+.verdict-banner.is-incorrect .verdict-title {
+  color: var(--error);
+}
+
+.verdict-summary {
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.misconception-alert {
+  border-left: var(--inset-rule-alert);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.misconception-kicker {
+  font-size: var(--label-size);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--warning);
+  margin-bottom: var(--space-xs);
+}
+
+.misconception-text {
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.steps-panel {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.steps-title {
+  margin: 0 0 var(--space-md) 0;
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.step-item .step-badge {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.step-body {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mixed Quiz Final Summary */
+.summary-panel {
+  border-top: 4px solid var(--primary);
+  padding-top: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.summary-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.inset-kpi {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md);
+}
+
+.inset-kpi.is-passing {
+  border-left-color: var(--positive);
+}
+
+.inset-kpi.is-below {
+  border-left-color: var(--data-2);
+}
+
+.inset-kpi-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--on-surface-variant);
+}
+
+.inset-kpi-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  margin: var(--space-xs) 0;
+}
+
+.inset-kpi-sub {
+  font-size: 0.875rem;
+  color: var(--on-surface);
+}
+
+.review-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.review-table th {
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 800;
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+  border-bottom: 2px solid var(--on-surface);
+}
+
+.review-table td {
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+
+.status-text-pass {
+  font-weight: 800;
+  color: var(--positive);
+}
+
+.status-text-fail {
+  font-weight: 800;
+  color: var(--error);
+}
+
+/* Support Rail (Sidebar) */
+.support-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.rail-section {
+  border-top: 2px solid var(--on-surface);
+  padding-top: var(--space-md);
+}
+
+.rail-title {
+  margin: 0 0 var(--space-sm) 0;
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.inset {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md);
+}
+
+.formula-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.formula-item {
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.formula-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.formula-name {
+  display: block;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.formula-code {
+  display: block;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+  margin: 2px 0;
+}
+
+.formula-note {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+}
+
+.mastery-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.mastery-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--outline-variant);
+  font-variant-numeric: tabular-nums;
+}
+
+.mastery-skill-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.mastery-stat {
+  font-size: 0.875rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.mastery-bar-track {
+  height: 6px;
+  background: var(--surface-container-high);
+  margin-top: var(--space-xs);
+  margin-bottom: var(--space-sm);
+  position: relative;
+}
+
+.mastery-bar-fill {
+  height: 100%;
+  background: var(--data-1);
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+.mastery-bar-fill.is-mastered {
+  background: var(--positive);
+}
+
+.mastery-target-mark {
+  position: absolute;
+  left: 80%;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  background: var(--on-surface);
+}
+
+.footer-note {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--outline-variant);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+@media (max-width: 860px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-md);
+  }
+  .mode-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .input-group {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<main class="page-grid">
+  <header class="index-header" role="banner">
+    <span class="dept-label">Montgomery College · Department of Mathematics, Computer, and Data Science</span>
+    <span class="course-code-tag">MATH 017 · Module 2 Practice</span>
+  </header>
+
+  <section class="hero-block" aria-labelledby="app-title">
+    <h1 id="app-title">Linear Relationships, Graphing, and Modeling</h1>
+    <p class="hero-lede">
+      Interactive warm-up and diagnostic skill drills for MATH 017 (Elements of Statistics Support), bridging algebraic form <em>y</em> = <em>mx</em> + <em>b</em> and statistics regression form <em>y</em> = <em>b</em> + <em>mx</em>.
+    </p>
+  </section>
+
+  <section class="mode-bar" aria-label="Practice mode and difficulty">
+    <div>
+      <span class="field-label" id="mode-group-label">Practice Mode</span>
+      <div class="mode-tabs" role="group" aria-labelledby="mode-group-label">
+        <button type="button" id="btn-mode-mixed" class="mode-tab" aria-pressed="true" onclick="switchMode('mixed')">
+          5-Question Mixed Practice Set
+        </button>
+        <button type="button" id="btn-mode-drill" class="mode-tab" aria-pressed="false" onclick="switchMode('drill')">
+          Targeted Skill Drills
+        </button>
+      </div>
+    </div>
+
+    <div class="level-filter-group">
+      <div>
+        <label for="tier-select" class="field-label">Worksheet Level</label>
+        <select id="tier-select" class="select-control" onchange="changeTier(this.value)">
+          <option value="all">Both (Foundations &amp; Intermediate)</option>
+          <option value="foundations">Foundations Only</option>
+          <option value="intermediate">Intermediate Only</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <div class="workspace-grid">
+    <!-- Primary Interactive Practice Area -->
+    <section aria-label="Interactive practice workspace">
+      <div id="skill-picker-container" class="skill-picker-section" hidden>
+        <h2 class="section-heading">Select a Target Skill</h2>
+        <div id="skill-grid" class="skill-grid"></div>
+      </div>
+
+      <div id="mixed-progress-container" class="mixed-progress-panel">
+        <div>
+          <strong id="mixed-status-heading">Mixed Warm-Up Set</strong>
+          <div id="mixed-status-sub" class="field-hint" style="margin-bottom: 0;">5 randomized questions spanning Module 2 targets</div>
+        </div>
+        <div id="mixed-steps" class="mixed-steps" aria-label="Question navigator"></div>
+      </div>
+
+      <div id="problem-stage" class="problem-stage"></div>
+    </section>
+
+    <!-- Right Support Rail: Quick Formula Sheet + Session Mastery -->
+    <section class="support-rail" aria-label="Reference formulas and mastery progress">
+      <div class="rail-section">
+        <h2 class="rail-title">Module 2 Quick Reference</h2>
+        <div class="inset">
+          <ul class="formula-list">
+            <li class="formula-item">
+              <span class="formula-name">Ordered Pair &amp; Variables</span>
+              <span class="formula-code">(x, y) = (independent, dependent)</span>
+              <span class="formula-note">Move horizontally for <em>x</em> first, then vertically for <em>y</em>.</span>
+            </li>
+            <li class="formula-item">
+              <span class="formula-name">Two Forms of a Linear Model</span>
+              <span class="formula-code">y = mx + b &nbsp;|&nbsp; y = b + mx</span>
+              <span class="formula-note">Slope <em>m</em> is always the coefficient multiplying <em>x</em>; <em>b</em> is the starting value at <em>x</em> = 0.</span>
+            </li>
+            <li class="formula-item">
+              <span class="formula-name">Direction &amp; Steepness</span>
+              <span class="formula-code">Sign of m vs. |m|</span>
+              <span class="formula-note"><em>m</em> &gt; 0 increases; <em>m</em> &lt; 0 decreases. Larger |<em>m</em>| means a steeper line.</span>
+            </li>
+            <li class="formula-item">
+              <span class="formula-name">Finding b from Rate m and Point (x₁, y₁)</span>
+              <span class="formula-code">b = y₁ − m · x₁</span>
+              <span class="formula-note">Substitute (x₁, y₁) and <em>m</em> into <em>y</em> = <em>mx</em> + <em>b</em> and solve for <em>b</em>.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rail-section">
+        <h2 class="rail-title">Mastery Progress (80% Target)</h2>
+        <div class="inset" id="mastery-panel">
+          <div id="mastery-overall-row" class="mastery-row">
+            <span class="mastery-skill-name">Overall Accuracy</span>
+            <span id="mastery-overall-pct" class="mastery-stat">0% (0/0)</span>
+          </div>
+          <div class="mastery-bar-track" aria-hidden="true">
+            <div id="mastery-overall-bar" class="mastery-bar-fill" style="width: 0%;"></div>
+            <div class="mastery-target-mark" title="80% Mastery Target"></div>
+          </div>
+          <div id="mastery-skill-list" class="mastery-list"></div>
+          <div class="action-row" style="margin-top: var(--space-md);">
+            <button type="button" id="btn-reset-progress" class="button button--secondary" onclick="handleResetProgress(this)">
+              Reset Progress
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer-note">
+    <span>Montgomery College · MATH 017 Module 2: Data Readiness With Graphs and Linear Relationships</span>
+    <span>Course benchmark: 80% module proficiency · Aligned with Lock et al. (MATH 117) notation</span>
+  </footer>
+</main>
+
+<api-shim></api-shim>
+<script>
+// =========================================================================
+// MATH 017 MODULE 2 INTERACTIVE PRACTICE ENGINE
+// =========================================================================
+
+const SKILLS = [
+  {
+    id: 1,
+    shortTitle: `Graph Reading & (x, y)`,
+    fullTitle: `Graph Reading & Contextual Interpretation of (x, y)`
+  },
+  {
+    id: 2,
+    shortTitle: `Slope (m) & Intercept (b)`,
+    fullTitle: `Identifying & Interpreting Slope and y-Intercept (y = mx + b & y = b + mx)`
+  },
+  {
+    id: 3,
+    shortTitle: `Slope Sign & Direction`,
+    fullTitle: `Slope Sign and Direction (Increasing vs. Decreasing)`
+  },
+  {
+    id: 4,
+    shortTitle: `Magnitude & Steepness |m|`,
+    fullTitle: `Slope Magnitude and Steepness Comparison (|m|)`
+  },
+  {
+    id: 5,
+    shortTitle: `Build Models & Predict`,
+    fullTitle: `Constructing Linear Models & Calculating Predictions`
+  },
+  {
+    id: 6,
+    shortTitle: `Compare Two Models`,
+    fullTitle: `Comparative Analysis of Two Linear Models`
+  }
+];
+
+function createEmptyProgress() {
+  const bySkill = {};
+  for (let i = 0; i < SKILLS.length; i++) {
+    bySkill[SKILLS[i].id] = { correct: 0, attempts: 0 };
+  }
+  return {
+    bySkill: bySkill,
+    mixedSetsCompleted: 0,
+    lastMixedScore: null
+  };
+}
+
+let appState = {
+  mode: 'mixed', // 'mixed' | 'drill'
+  tier: 'all',   // 'all' | 'foundations' | 'intermediate'
+  activeSkillId: 1,
+  drillProblem: null,
+  drillAnswered: false,
+  drillUserAnswer: null,
+  drillEvaluation: null,
+  mixedSet: [],
+  mixedIndex: 0,
+  mixedComplete: false,
+  progress: createEmptyProgress()
+};
+
+// Utility math & formatting helpers
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function pick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+function roundTo(val, decimals) {
+  const factor = Math.pow(10, decimals);
+  return Math.round((val + Number.EPSILON) * factor) / factor;
+}
+
+function fmtNum(n) {
+  const clean = Math.abs(n) < 1e-9 ? 0 : roundTo(n, 4);
+  if (clean < 0) return `\u2212${Math.abs(clean)}`;
+  return `${clean}`;
+}
+
+function fmtSignedMoney(n) {
+  const rounded = roundTo(n, 2);
+  if (rounded < 0) return `\u2212$${Math.abs(rounded).toFixed(2).replace(/\.00$/, ``)}`;
+  return `$${rounded.toFixed(2).replace(/\.00$/, ``)}`;
+}
+
+function fmtEq(m, b, form, yName, xName) {
+  const yLbl = yName || `y`;
+  const xLbl = xName || `x`;
+  const mClean = roundTo(m, 4);
+  const bClean = roundTo(b, 4);
+
+  if (mClean === 0) {
+    return `${yLbl} = ${fmtNum(bClean)}`;
+  }
+
+  if (form === 'stats') {
+    const absM = Math.abs(mClean);
+    const mPart = absM === 1 ? xLbl : `${absM}${xLbl}`;
+    const op = mClean >= 0 ? `+` : `\u2212`;
+    return `${yLbl} = ${fmtNum(bClean)} ${op} ${mPart}`;
+  }
+
+  // algebra form y = mx + b
+  const mCoeff = mClean === 1 ? `` : (mClean === -1 ? `\u2212` : fmtNum(mClean));
+  if (bClean === 0) {
+    return `${yLbl} = ${mCoeff}${xLbl}`;
+  }
+  const op = bClean > 0 ? `+` : `\u2212`;
+  return `${yLbl} = ${mCoeff}${xLbl} ${op} ${Math.abs(bClean)}`;
+}
+
+function parseNumericInput(raw) {
+  if (typeof raw !== 'string') return NaN;
+  const cleaned = raw.trim()
+    .replace(/\u2212/g, `-`)
+    .replace(/\$/g, ``)
+    .replace(/,/g, ``)
+    .replace(/%$/g, ``);
+  if (cleaned === ``) return NaN;
+  const num = Number(cleaned);
+  return Number.isFinite(num) ? num : NaN;
+}
+
+function approxEqual(a, b, tol) {
+  const epsilon = tol !== undefined ? tol : 0.015;
+  return Number.isFinite(a) && Math.abs(a - b) <= epsilon;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`);
+}
+
+// =========================================================================
+// SVG GRAPH RENDERER (uses CSS tokens only — no inline hex colors)
+// =========================================================================
+
+function buildGraphSvg(config) {
+  const width = 480;
+  const height = 320;
+  const padL = 56;
+  const padR = 24;
+  const padT = 22;
+  const padB = 48;
+  const plotW = width - padL - padR;
+  const plotH = height - padT - padB;
+
+  const xMin = config.xMin;
+  const xMax = config.xMax;
+  const yMin = config.yMin;
+  const yMax = config.yMax;
+
+  function sx(x) {
+    return padL + ((x - xMin) / (xMax - xMin)) * plotW;
+  }
+  function sy(y) {
+    return padT + ((yMax - y) / (yMax - yMin)) * plotH;
+  }
+
+  let svg = `<svg class="graph-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(config.ariaLabel || `Coordinate graph`)}">`;
+
+  // Gridlines
+  const xStep = config.xStep || 1;
+  const yStep = config.yStep || 1;
+
+  for (let gx = xMin; gx <= xMax + 1e-9; gx += xStep) {
+    const xPos = sx(gx);
+    const isAxis = Math.abs(gx) < 1e-9;
+    svg += `<line x1="${xPos.toFixed(1)}" y1="${padT}" x2="${xPos.toFixed(1)}" y2="${padT + plotH}" stroke="${isAxis ? `var(--on-surface)` : `var(--outline-variant)`}" stroke-width="${isAxis ? `2` : `1`}" ${isAxis ? `` : `stroke-dasharray="2 3"`} />`;
+  }
+
+  for (let gy = yMin; gy <= yMax + 1e-9; gy += yStep) {
+    const yPos = sy(gy);
+    const isAxis = Math.abs(gy) < 1e-9;
+    svg += `<line x1="${padL}" y1="${yPos.toFixed(1)}" x2="${padL + plotW}" y2="${yPos.toFixed(1)}" stroke="${isAxis ? `var(--on-surface)` : `var(--outline-variant)`}" stroke-width="${isAxis ? `2` : `1`}" ${isAxis ? `` : `stroke-dasharray="2 3"`} />`;
+  }
+
+  // Border frame baselines for Q1 charts when 0 is on edge
+  if (xMin > 0 || xMax < 0) {
+    svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--on-surface)" stroke-width="2" />`;
+  }
+  if (yMin > 0 || yMax < 0) {
+    svg += `<line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="var(--on-surface)" stroke-width="2" />`;
+  }
+
+  // Axis tick labels
+  const xAxisY = (yMin <= 0 && yMax >= 0) ? sy(0) : (padT + plotH);
+  const yAxisX = (xMin <= 0 && xMax >= 0) ? sx(0) : padL;
+
+  for (let gx = xMin; gx <= xMax + 1e-9; gx += xStep) {
+    const roundedGx = roundTo(gx, 2);
+    if (config.fourQuad && roundedGx === 0) continue;
+    if (config.xLabelEvery && Math.round((gx - xMin) / xStep) % config.xLabelEvery !== 0) continue;
+    const xPos = sx(gx);
+    const labelY = config.fourQuad ? Math.min(xAxisY + 15, padT + plotH + 16) : (padT + plotH + 16);
+    svg += `<text x="${xPos.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface-variant)">${fmtNum(roundedGx)}</text>`;
+  }
+
+  for (let gy = yMin; gy <= yMax + 1e-9; gy += yStep) {
+    const roundedGy = roundTo(gy, 2);
+    if (config.fourQuad && roundedGy === 0) continue;
+    if (config.yLabelEvery && Math.round((gy - yMin) / yStep) % config.yLabelEvery !== 0) continue;
+    const yPos = sy(gy);
+    const labelX = config.fourQuad ? Math.max(yAxisX - 8, padL - 8) : (padL - 8);
+    svg += `<text x="${labelX.toFixed(1)}" y="${(yPos + 4).toFixed(1)}" text-anchor="end" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface-variant)">${fmtNum(roundedGy)}</text>`;
+  }
+
+  // Origin 0 label on 4-quadrant plane
+  if (config.fourQuad && xMin <= 0 && xMax >= 0 && yMin <= 0 && yMax >= 0) {
+    svg += `<text x="${(yAxisX - 6).toFixed(1)}" y="${(xAxisY + 14).toFixed(1)}" text-anchor="end" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-surface-variant)">0</text>`;
+    // Axis letters x and y
+    svg += `<text x="${padL + plotW + 10}" y="${(xAxisY + 4).toFixed(1)}" font-family="var(--font-label)" font-size="13" font-weight="800" fill="var(--on-surface)">x</text>`;
+    svg += `<text x="${yAxisX.toFixed(1)}" y="${padT - 7}" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="800" fill="var(--on-surface)">y</text>`;
+  }
+
+  // Contextual axis titles
+  if (config.xTitle) {
+    svg += `<text x="${(padL + plotW / 2).toFixed(1)}" y="${height - 8}" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">${escapeHtml(config.xTitle)}</text>`;
+  }
+  if (config.yTitle) {
+    const ty = padT + plotH / 2;
+    svg += `<text x="16" y="${ty.toFixed(1)}" transform="rotate(-90 16 ${ty.toFixed(1)})" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">${escapeHtml(config.yTitle)}</text>`;
+  }
+
+  // Clip path for lines inside plot box
+  const clipId = `clip-${Math.random().toString(36).slice(2, 8)}`;
+  svg += `<defs><clipPath id="${clipId}"><rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" /></clipPath></defs>`;
+
+  // Lines
+  if (Array.isArray(config.lines)) {
+    svg += `<g clip-path="url(#${clipId})">`;
+    for (let i = 0; i < config.lines.length; i++) {
+      const ln = config.lines[i];
+      const y1 = ln.m * xMin + ln.b;
+      const y2 = ln.m * xMax + ln.b;
+      const color = ln.color || `var(--data-1)`;
+      svg += `<line x1="${sx(xMin).toFixed(1)}" y1="${sy(y1).toFixed(1)}" x2="${sx(xMax).toFixed(1)}" y2="${sy(y2).toFixed(1)}" stroke="${color}" stroke-width="${ln.width || 3}" ${ln.dashed ? `stroke-dasharray="6 4"` : ``} />`;
+    }
+    svg += `</g>`;
+
+    // Line direct labels
+    for (let i = 0; i < config.lines.length; i++) {
+      const ln = config.lines[i];
+      if (!ln.label) continue;
+      let lx = xMax - (xMax - xMin) * 0.08;
+      let ly = ln.m * lx + ln.b;
+      if (ly > yMax - (yMax - yMin) * 0.08) {
+        ly = yMax - (yMax - yMin) * 0.1;
+        lx = ln.m !== 0 ? (ly - ln.b) / ln.m : lx;
+      } else if (ly < yMin + (yMax - yMin) * 0.08) {
+        ly = yMin + (yMax - yMin) * 0.12;
+        lx = ln.m !== 0 ? (ly - ln.b) / ln.m : lx;
+      }
+      lx = Math.max(xMin + (xMax - xMin) * 0.15, Math.min(xMax - (xMax - xMin) * 0.04, lx));
+      const py = sy(ly) + (ln.labelOffsetY !== undefined ? ln.labelOffsetY : -8);
+      const px = sx(lx);
+      svg += `<text x="${px.toFixed(1)}" y="${py.toFixed(1)}" text-anchor="end" font-family="var(--font-label)" font-size="12" font-weight="800" fill="${ln.color || `var(--data-1)`}">${escapeHtml(ln.label)}</text>`;
+    }
+  }
+
+  // Guide drop lines
+  if (Array.isArray(config.guides)) {
+    for (let i = 0; i < config.guides.length; i++) {
+      const g = config.guides[i];
+      const gx = sx(g.x);
+      const gy = sy(g.y);
+      svg += `<line x1="${gx.toFixed(1)}" y1="${gy.toFixed(1)}" x2="${gx.toFixed(1)}" y2="${xAxisY.toFixed(1)}" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-dasharray="4 3" />`;
+      svg += `<line x1="${gx.toFixed(1)}" y1="${gy.toFixed(1)}" x2="${yAxisX.toFixed(1)}" y2="${gy.toFixed(1)}" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-dasharray="4 3" />`;
+    }
+  }
+
+  // Points
+  if (Array.isArray(config.points)) {
+    for (let i = 0; i < config.points.length; i++) {
+      const pt = config.points[i];
+      const px = sx(pt.x);
+      const py = sy(pt.y);
+      const color = pt.color || `var(--data-1)`;
+      const radius = pt.r || 5.5;
+      svg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${radius}" fill="${color}" stroke="var(--background)" stroke-width="2" />`;
+      if (pt.label) {
+        const dx = pt.dx !== undefined ? pt.dx : (pt.x > (xMin + xMax) * 0.72 ? -10 : 10);
+        const dy = pt.dy !== undefined ? pt.dy : (pt.y > (yMin + yMax) * 0.78 ? 16 : -10);
+        const anchor = dx < 0 ? `end` : `start`;
+        svg += `<text x="${(px + dx).toFixed(1)}" y="${(py + dy).toFixed(1)}" text-anchor="${anchor}" font-family="var(--font-label)" font-size="12" font-weight="800" fill="${pt.labelColor || color}">${escapeHtml(pt.label)}</text>`;
+      }
+    }
+  }
+
+  svg += `</svg>`;
+  return svg;
+}
+
+// =========================================================================
+// ALGORITHMIC PROBLEM GENERATORS (SKILLS 1 - 6)
+// =========================================================================
+
+function resolveVariantTier(requestedTier) {
+  if (requestedTier === 'foundations') return 'foundations';
+  if (requestedTier === 'intermediate') return 'intermediate';
+  return Math.random() < 0.5 ? 'foundations' : 'intermediate';
+}
+
+// SKILL 1: Graph Reading & Contextual Interpretation of (x, y)
+function generateSkill1(tierSetting) {
+  const tier = resolveVariantTier(tierSetting);
+
+  if (tier === 'foundations') {
+    const labelTarget = pick([`P`, `T`, `U`, `V`]);
+    let tx = randInt(-5, 5);
+    let ty = randInt(-5, 5);
+    // Avoid trivial (0,0)
+    if (tx === 0 && ty === 0) tx = randInt(1, 4);
+
+    // Add 2 context points far enough away
+    const others = [];
+    const altLabels = [`Q`, `R`, `S`];
+    let tries = 0;
+    while (others.length < 2 && tries < 40) {
+      tries++;
+      const ox = randInt(-5, 5);
+      const oy = randInt(-5, 5);
+      const conflict = (ox === tx && oy === ty) || others.some(p => p.x === ox && p.y === oy) || (ox === 0 && oy === 0);
+      if (!conflict) {
+        others.push({ x: ox, y: oy, label: altLabels[others.length] });
+      }
+    }
+
+    const points = others.map(p => ({
+      x: p.x,
+      y: p.y,
+      label: p.label,
+      color: `var(--on-surface-variant)`,
+      r: 4.5
+    }));
+    points.push({
+      x: tx,
+      y: ty,
+      label: labelTarget,
+      color: `var(--data-1)`,
+      r: 6.5
+    });
+
+    const graphHtml = buildGraphSvg({
+      fourQuad: true,
+      xMin: -6, xMax: 6, yMin: -6, yMax: 6,
+      xStep: 1, yStep: 1,
+      xLabelEvery: 2, yLabelEvery: 2,
+      points: points,
+      guides: [{ x: tx, y: ty }],
+      ariaLabel: `Four-quadrant coordinate plane showing point ${labelTarget}`
+    });
+
+    return {
+      skillId: 1,
+      tier: `Foundations`,
+      inputType: `pair`,
+      prompt: `Read the coordinates of the blue highlighted point <span class="math-display">${labelTarget}</span> on the Cartesian plane below.`,
+      graphTitle: `Coordinate Plane Grid`,
+      graphCaption: `Each grid square equals 1 unit along both the x-axis and y-axis.`,
+      graphHtml: graphHtml,
+      subquestions: [
+        { id: `x`, label: `x-coordinate`, hint: `Horizontal distance from 0` },
+        { id: `y`, label: `y-coordinate`, hint: `Vertical distance from 0` }
+      ],
+      expected: { x: tx, y: ty },
+      evaluate: function(ans) {
+        const ux = parseNumericInput(ans.x);
+        const uy = parseNumericInput(ans.y);
+        if (Number.isNaN(ux) || Number.isNaN(uy)) {
+          return { valid: false, message: `Please enter numeric values for both the x-coordinate and y-coordinate.` };
+        }
+        const correct = approxEqual(ux, tx, 0.01) && approxEqual(uy, ty, 0.01);
+        let misconception = ``;
+        if (!correct) {
+          if (approxEqual(ux, ty, 0.01) && approxEqual(uy, tx, 0.01) && tx !== ty) {
+            misconception = `Ordered Pair Swap Alert: You entered (${fmtNum(ux)}, ${fmtNum(uy)}), which reverses (x, y). Move horizontally along the x-axis first (${fmtNum(tx)}), then vertically along the y-axis (${fmtNum(ty)}).`;
+          } else if (others.some(p => approxEqual(ux, p.x, 0.01) && approxEqual(uy, p.y, 0.01))) {
+            misconception = `Point Identification Alert: Those coordinates match one of the grey reference points, not the blue target point ${labelTarget}.`;
+          } else if (Math.abs(ux) === Math.abs(tx) && Math.abs(uy) === Math.abs(ty)) {
+            misconception = `Quadrant Sign Alert: Your magnitudes are right, but check the signs relative to the origin (0, 0). Left of the y-axis is negative x; below the x-axis is negative y.`;
+          } else if (tx === 0 || ty === 0) {
+            misconception = `Axis Intercept Alert: Because ${labelTarget} lies directly on an axis, one coordinate must be 0.`;
+          }
+        }
+        return {
+          valid: true,
+          correct: correct,
+          misconception: misconception,
+          summary: `Point ${labelTarget} is located at (${fmtNum(tx)}, ${fmtNum(ty)}).`,
+          steps: [
+            `Start at the origin (0, 0) where the two axes cross.`,
+            `Move horizontally along the x-axis to align with ${labelTarget}: x = ${fmtNum(tx)}.`,
+            `Move vertically parallel to the y-axis to reach ${labelTarget}: y = ${fmtNum(ty)}.`,
+            `Write the ordered pair as (x, y) = (${fmtNum(tx)}, ${fmtNum(ty)}).`
+          ]
+        };
+      }
+    };
+  }
+
+  // Intermediate: Contextual graph reading & interpretation of (x, y)
+  const contexts = [
+    {
+      title: `Rideshare Fare vs. Distance`,
+      xTitle: `Distance traveled, x (miles)`,
+      yTitle: `Total fare, y (dollars)`,
+      xUnit: `miles`,
+      yUnit: `dollars`,
+      mOptions: [2, 2.5, 3],
+      bOptions: [4, 5, 6],
+      xRange: [0, 10],
+      xPtRange: [2, 8],
+      interpretCorrect: (x, y) => `A rideshare trip of ${x} miles costs $${y} in total.`,
+      interpretSwap: (x, y) => `A rideshare trip of $${y} travels for ${x} miles—no, it costs $${x} for ${y} miles.`,
+      interpretSwapClean: (x, y) => `A rideshare trip of ${y} miles costs $${x} in total.`,
+      interpretSlopeTrap: (x, y) => `The fare increases by $${y} for every ${x} miles traveled.`,
+      interpretInitTrap: (x, y) => `After ${x} miles, the price per mile drops to $${y}.`
+    },
+    {
+      title: `Hourly Wages vs. Hours Worked`,
+      xTitle: `Time worked, x (hours)`,
+      yTitle: `Total pay, y (dollars)`,
+      xUnit: `hours`,
+      yUnit: `dollars`,
+      mOptions: [15, 18, 20],
+      bOptions: [0, 20, 25],
+      xRange: [0, 10],
+      xPtRange: [2, 8],
+      interpretCorrect: (x, y) => `Working ${x} hours earns $${y} in total pay.`,
+      interpretSwapClean: (x, y) => `Working ${y} hours earns $${x} in total pay.`,
+      interpretSlopeTrap: (x, y) => `The worker earns $${y} per hour after ${x} hours.`,
+      interpretInitTrap: (x, y) => `The starting bonus is $${y} before working ${x} hours.`
+    },
+    {
+      title: `Water Tank Level Over Time`,
+      xTitle: `Time elapsed, x (minutes)`,
+      yTitle: `Water remaining, y (gallons)`,
+      xUnit: `minutes`,
+      yUnit: `gallons`,
+      mOptions: [-4, -5, -6],
+      bOptions: [50, 60, 70],
+      xRange: [0, 10],
+      xPtRange: [2, 8],
+      interpretCorrect: (x, y) => `After ${x} minutes, there are ${y} gallons of water remaining in the tank.`,
+      interpretSwapClean: (x, y) => `After ${y} minutes, there are ${x} gallons of water remaining in the tank.`,
+      interpretSlopeTrap: (x, y) => `The tank drains ${y} gallons every ${x} minutes.`,
+      interpretInitTrap: (x, y) => `The tank started with ${y} gallons and runs for ${x} minutes.`
+    }
+  ];
+
+  const ctx = pick(contexts);
+  const m = pick(ctx.mOptions);
+  const b = pick(ctx.bOptions);
+  const x0 = randInt(ctx.xPtRange[0], ctx.xPtRange[1]);
+  const y0 = roundTo(m * x0 + b, 2);
+
+  const yMaxRaw = Math.max(b, m * ctx.xRange[1] + b);
+  const yStep = yMaxRaw > 80 ? 20 : (yMaxRaw > 40 ? 10 : 5);
+  const yMax = Math.ceil((yMaxRaw + yStep) / yStep) * yStep;
+
+  const graphHtml = buildGraphSvg({
+    fourQuad: false,
+    xMin: 0, xMax: ctx.xRange[1], yMin: 0, yMax: yMax,
+    xStep: 1, yStep: yStep,
+    xLabelEvery: 2, yLabelEvery: 2,
+    xTitle: ctx.xTitle,
+    yTitle: ctx.yTitle,
+    lines: [{ m: m, b: b, color: `var(--data-1)`, width: 3 }],
+    guides: [{ x: x0, y: y0 }],
+    points: [{ x: x0, y: y0, label: `P(${x0}, ?)`, color: `var(--data-2)`, r: 6 }],
+    ariaLabel: `${ctx.title} linear graph with highlighted point P at x = ${x0}`
+  });
+
+  const choices = shuffle([
+    { key: `correct`, text: ctx.interpretCorrect(x0, y0) },
+    { key: `swap`, text: ctx.interpretSwapClean(x0, y0) },
+    { key: `slopeTrap`, text: ctx.interpretSlopeTrap(x0, y0) },
+    { key: `initTrap`, text: ctx.interpretInitTrap(x0, y0) }
+  ]);
+
+  return {
+    skillId: 1,
+    tier: `Intermediate`,
+    inputType: `mixed_value_and_choice`,
+    prompt: `Use the graph of <strong>${ctx.title}</strong> to read the y-value of point <span class="math-display">P</span> at <span class="math-display">x = ${x0}</span>, then choose the correct contextual interpretation of that ordered pair.`,
+    graphTitle: ctx.title,
+    graphCaption: `Horizontal axis: ${ctx.xTitle} · Vertical axis: ${ctx.yTitle}`,
+    graphHtml: graphHtml,
+    numInput: { id: `yVal`, label: `Value of y at x = ${x0} (${ctx.yUnit})`, hint: `Read vertically from P to the y-axis` },
+    choicePrompt: `What does the ordered pair (${x0}, ${y0}) mean in this context?`,
+    choices: choices,
+    evaluate: function(ans) {
+      const uy = parseNumericInput(ans.yVal);
+      if (Number.isNaN(uy) || !ans.choice) {
+        return { valid: false, message: `Please enter the y-value for point P and select an interpretation.` };
+      }
+      const numOk = approxEqual(uy, y0, Math.max(0.5, yStep * 0.08));
+      const choiceOk = ans.choice === `correct`;
+      const correct = numOk && choiceOk;
+
+      let misconception = ``;
+      if (!correct) {
+        if (ans.choice === `swap`) {
+          misconception = `Variable Swap Alert: You reversed the independent and dependent variables. The first number (${x0}) always measures the horizontal x-axis (${ctx.xUnit}), and the second number (${y0}) always measures the vertical y-axis (${ctx.yUnit}).`;
+        } else if (ans.choice === `slopeTrap`) {
+          misconception = `Point vs. Rate Alert: An ordered pair (${x0}, ${y0}) represents a single snapshot state (input ${x0}, output ${y0}), not a rate of change per unit.`;
+        } else if (ans.choice === `initTrap`) {
+          misconception = `Point vs. Intercept Alert: The starting value occurs only at x = 0, not at x = ${x0}.`;
+        } else if (!numOk) {
+          misconception = `Graph Scale Alert: Check the vertical axis tick spacing (each grid line step is ${yStep} ${ctx.yUnit}) and follow the dashed guide line from P straight left to the y-axis.`;
+        }
+      }
+
+      return {
+        valid: true,
+        correct: correct,
+        misconception: misconception,
+        summary: `Point P is (${x0}, ${y0}), meaning: ${ctx.interpretCorrect(x0, y0)}`,
+        steps: [
+          `Locate x = ${x0} on the horizontal axis (${ctx.xTitle}) and move up to point P on the line.`,
+          `Follow horizontally across to the vertical axis (${ctx.yTitle}) to read y = ${y0}.`,
+          `Pair them in order (x, y) = (${x0}, ${y0}): ${ctx.interpretCorrect(x0, y0)}`
+        ]
+      };
+    }
+  };
+}
+
+// SKILL 2: Identifying & Interpreting Slope and y-Intercept (both y = mx + b and y = b + mx)
+function generateSkill2(tierSetting) {
+  const tier = resolveVariantTier(tierSetting);
+
+  if (tier === 'foundations') {
+    const form = pick([`stats`, `algebra`]);
+    const mPool = [-3.5, -2.5, -1.5, -0.8, 0.5, 1.25, 2.3, 3, 4.5];
+    const bPool = [-12, -4, 2, 6, 8, 15, 24, 37.5];
+    const m = pick(mPool);
+    const b = pick(bPool);
+    const eqStr = fmtEq(m, b, form);
+
+    return {
+      skillId: 2,
+      tier: `Foundations`,
+      inputType: `pair`,
+      prompt: `Identify the slope <span class="math-display">m</span> and the y-intercept <span class="math-display">b</span> of the linear equation below.`,
+      equationBox: {
+        eq: eqStr,
+        sub: form === `stats`
+          ? `Written in statistics regression form (y = b + mx)`
+          : `Written in slope-intercept form (y = mx + b)`
+      },
+      subquestions: [
+        { id: `m`, label: `Slope (m)`, hint: `Coefficient multiplying x (include sign)` },
+        { id: `b`, label: `y-intercept (b)`, hint: `Constant value when x = 0` }
+      ],
+      evaluate: function(ans) {
+        const um = parseNumericInput(ans.m);
+        const ub = parseNumericInput(ans.b);
+        if (Number.isNaN(um) || Number.isNaN(ub)) {
+          return { valid: false, message: `Please enter numeric values for both slope (m) and y-intercept (b).` };
+        }
+        const correct = approxEqual(um, m, 0.01) && approxEqual(ub, b, 0.01);
+        let misconception = ``;
+        if (!correct) {
+          if (approxEqual(um, b, 0.01) && approxEqual(ub, m, 0.01)) {
+            misconception = `Equation Order Alert: You swapped m and b! Even in statistics form y = b + mx where the constant appears first, the slope m is ALWAYS the number multiplied by x (${fmtNum(m)}).`;
+          } else if (approxEqual(Math.abs(um), Math.abs(m), 0.01) && um !== m) {
+            misconception = `Negative Sign Alert: Remember that the minus sign in front of a term belongs to its coefficient. Here m = ${fmtNum(m)}.`;
+          } else if (approxEqual(Math.abs(ub), Math.abs(b), 0.01) && ub !== b) {
+            misconception = `Negative Sign Alert: Check the sign on the constant term b = ${fmtNum(b)}.`;
+          }
+        }
+        const diagGraph = buildGraphSvg({
+          fourQuad: true,
+          xMin: -6, xMax: 6,
+          yMin: Math.min(-10, Math.floor(b - 10)),
+          yMax: Math.max(10, Math.ceil(b + 10)),
+          xStep: 2,
+          yStep: Math.abs(b) > 20 ? 10 : 5,
+          lines: [{ m: m, b: b, color: `var(--data-1)`, label: eqStr }],
+          points: [{ x: 0, y: b, color: `var(--data-2)`, label: `(0, ${fmtNum(b)})` }],
+          ariaLabel: `Graph of ${eqStr} showing y-intercept at (0, ${fmtNum(b)})`
+        });
+        return {
+          valid: true,
+          correct: correct,
+          misconception: misconception,
+          diagnosticGraph: diagGraph,
+          summary: `For ${eqStr}, the slope is m = ${fmtNum(m)} and the y-intercept is b = ${fmtNum(b)}.`,
+          steps: [
+            `Compare the given equation (${eqStr}) to ${form === `stats` ? `y = b + mx` : `y = mx + b`}.`,
+            `Locate the term containing x: its coefficient is m = ${fmtNum(m)} (the slope).`,
+            `Locate the standalone constant term (at x = 0): b = ${fmtNum(b)} (the y-intercept).`
+          ]
+        };
+      }
+    };
+  }
+
+  // Intermediate: Contextual interpretation of slope & y-intercept
+  const scenarios = [
+    {
+      yName: `Time`, xName: `Runs`,
+      m: 2.32, b: 139.2,
+      context: `A baseball study models game duration in minutes (<em>Time</em>) from total runs scored (<em>Runs</em>):`,
+      askTarget: pick([`slope`, `intercept`]),
+      slopeCorrect: `For each 1 additional run scored, the predicted game time increases by 2.32 minutes.`,
+      slopeTrap1: `A game with 0 runs scored is predicted to last 2.32 minutes.`,
+      slopeTrap2: `For each 1 additional minute played, 2.32 more runs are scored.`,
+      slopeTrap3: `For each 1 additional run scored, the predicted game time increases by 139.2 minutes.`,
+      intCorrect: `When 0 runs are scored in a game, the predicted game time is 139.2 minutes.`,
+      intTrap1: `Each additional run adds 139.2 minutes to the game length.`,
+      intTrap2: `All baseball games last at least 2.32 minutes.`,
+      intTrap3: `When a game lasts 0 minutes, 139.2 runs are scored.`
+    },
+    {
+      yName: `Temp`, xName: `Chirps`,
+      m: 0.23, b: 37.68,
+      context: `A biology dataset predicts outdoor temperature in °F (<em>Temp</em>) from cricket chirp rate in chirps per minute (<em>Chirps</em>):`,
+      askTarget: pick([`slope`, `intercept`]),
+      slopeCorrect: `If the chirp rate increases by 1 chirp per minute, the predicted temperature increases by 0.23 °F.`,
+      slopeTrap1: `When crickets chirp 0 times per minute, the temperature is 0.23 °F.`,
+      slopeTrap2: `If the temperature rises by 1 °F, the chirp rate drops by 0.23 chirps per minute.`,
+      slopeTrap3: `If the chirp rate increases by 1 chirp per minute, the temperature rises by 37.68 °F.`,
+      intCorrect: `At a chirp rate of 0 chirps per minute, the model gives a baseline temperature of 37.68 °F.`,
+      intTrap1: `Every additional chirp per minute raises the temperature by 37.68 °F.`,
+      intTrap2: `Crickets stop chirping when the temperature exceeds 37.68 °F.`,
+      intTrap3: `At 37.68 chirps per minute, the temperature is 0 °F.`
+    },
+    {
+      yName: `Battery`, xName: `Hours`,
+      m: -12.5, b: 100,
+      context: `A tablet's remaining battery percentage (<em>Battery</em>) after streaming video for <em>Hours</em> hours is modeled by:`,
+      askTarget: pick([`slope`, `intercept`]),
+      slopeCorrect: `For each additional hour of streaming, the battery drops by 12.5 percentage points.`,
+      slopeTrap1: `After 12.5 hours of streaming, the battery reaches 100%.`,
+      slopeTrap2: `The battery starts at 12.5% and increases by 100% per hour.`,
+      slopeTrap3: `For each additional hour of streaming, the battery increases by 12.5 percentage points.`,
+      intCorrect: `At 0 hours of streaming (the start), the battery is at 100%.`,
+      intTrap1: `The battery drains at a rate of 100% per hour.`,
+      intTrap2: `After 100 hours, the battery drops to 12.5%.`,
+      intTrap3: `Each hour of streaming adds 100 percentage points.`
+    },
+    {
+      yName: `Cost`, xName: `Months`,
+      m: 35, b: 50,
+      context: `A community fitness center charges a total dollar amount (<em>Cost</em>) for <em>Months</em> of membership according to:`,
+      askTarget: pick([`slope`, `intercept`]),
+      slopeCorrect: `Each additional month of membership adds $35 to the total cost.`,
+      slopeTrap1: `The one-time sign-up fee at 0 months is $35.`,
+      slopeTrap2: `Each additional month adds $50 to the total cost.`,
+      slopeTrap3: `For every $1 paid, you receive 35 months of membership.`,
+      intCorrect: `At 0 months (sign-up), there is an initial fixed fee of $50.`,
+      intTrap1: `The monthly membership rate is $50 per month.`,
+      intTrap2: `After 50 months, the total cost becomes $35.`,
+      intTrap3: `The cost increases by $50 every month.`
+    }
+  ];
+
+  const sc = pick(scenarios);
+  const form = pick([`stats`, `algebra`]);
+  const eqStr = fmtEq(sc.m, sc.b, form, sc.yName, sc.xName);
+  const askingSlope = sc.askTarget === `slope`;
+
+  const choices = askingSlope
+    ? shuffle([
+        { key: `correct`, text: sc.slopeCorrect },
+        { key: `swap`, text: sc.slopeTrap1 },
+        { key: `units`, text: sc.slopeTrap2 },
+        { key: `order`, text: sc.slopeTrap3 }
+      ])
+    : shuffle([
+        { key: `correct`, text: sc.intCorrect },
+        { key: `order`, text: sc.intTrap1 },
+        { key: `swap`, text: sc.intTrap2 },
+        { key: `units`, text: sc.intTrap3 }
+      ]);
+
+  return {
+    skillId: 2,
+    tier: `Intermediate`,
+    inputType: `choice`,
+    prompt: `${sc.context}`,
+    equationBox: {
+      eq: eqStr,
+      sub: form === `stats`
+        ? `Statistics regression form: ${sc.yName} = b + m · ${sc.xName}`
+        : `Slope-intercept form: ${sc.yName} = m · ${sc.xName} + b`
+    },
+    choicePrompt: askingSlope
+      ? `Which statement accurately interprets the <strong>slope</strong> in context?`
+      : `Which statement accurately interprets the <strong>y-intercept</strong> in context?`,
+    choices: choices,
+    evaluate: function(ans) {
+      if (!ans.choice) {
+        return { valid: false, message: `Please select an interpretation before checking.` };
+      }
+      const correct = ans.choice === `correct`;
+      let misconception = ``;
+      if (!correct) {
+        if (ans.choice === `order`) {
+          misconception = `Slope vs. Intercept Alert: Check which number is multiplied by ${sc.xName}. The slope (${fmtNum(sc.m)}) is always attached to the x-variable; the intercept (${fmtNum(sc.b)}) stands alone.`;
+        } else if (ans.choice === `swap`) {
+          misconception = `Role Confusion Alert: Slope describes the rate of change per 1-unit increase in ${sc.xName}, whereas the y-intercept describes the starting value when ${sc.xName} = 0.`;
+        } else if (ans.choice === `units`) {
+          misconception = `Units & Sign Alert: Slope units are always "(y-units) per 1 (x-unit)" — check the direction (increase vs. decrease) and which variable goes on top.`;
+        }
+      }
+      return {
+        valid: true,
+        correct: correct,
+        misconception: misconception,
+        summary: askingSlope ? sc.slopeCorrect : sc.intCorrect,
+        steps: [
+          `Identify the slope m = ${fmtNum(sc.m)} (coefficient of ${sc.xName}) and intercept b = ${fmtNum(sc.b)} (value at ${sc.xName} = 0).`,
+          askingSlope
+            ? `Slope m = ${fmtNum(sc.m)} measures how much ${sc.yName} is predicted to change when ${sc.xName} increases by 1 unit.`
+            : `Intercept b = ${fmtNum(sc.b)} is the predicted value of ${sc.yName} when ${sc.xName} = 0.`
+        ]
+      };
+    }
+  };
+}
+
+// SKILL 3: Slope Sign & Direction (Increasing vs. Decreasing)
+function generateSkill3(tierSetting) {
+  const tier = resolveVariantTier(tierSetting);
+  const form = pick([`stats`, `algebra`]);
+
+  // Deliberately include tricky negative intercept + positive slope, or positive intercept + negative slope
+  const modePick = pick([`inc_neg_b`, `dec_pos_b`, `dec_neg_b`, `inc_pos_b`, `constant`]);
+  let m, b;
+  if (modePick === `inc_neg_b`) {
+    m = pick([1.5, 2.4, 3, 0.75]);
+    b = pick([-12, -8, -4.5]);
+  } else if (modePick === `dec_pos_b`) {
+    m = pick([-1.5, -2.5, -0.6, -4]);
+    b = pick([8, 15, 24, 40]);
+  } else if (modePick === `dec_neg_b`) {
+    m = pick([-1.2, -3, -0.5]);
+    b = pick([-5, -10]);
+  } else if (modePick === `constant`) {
+    m = 0;
+    b = pick([6, 12, -4]);
+  } else {
+    m = pick([0.8, 2.2, 4]);
+    b = pick([3, 10]);
+  }
+
+  const eqStr = fmtEq(m, b, form);
+  const dirKey = m > 0 ? `increasing` : (m < 0 ? `decreasing` : `constant`);
+
+  const choices = [
+    { key: `increasing`, text: `Increasing — because the slope m = ${fmtNum(m)} is positive (m > 0), y rises as x increases.` },
+    { key: `decreasing`, text: `Decreasing — because the slope m = ${fmtNum(m)} is negative (m < 0), y falls as x increases.` },
+    { key: `constant`, text: `Constant (horizontal) — because the slope m = ${fmtNum(m)} equals 0, y stays unchanged as x increases.` }
+  ];
+
+  // Fix choice texts so they don't reveal m's sign if wrong—wait: let's keep the choice texts accurate to the claim!
+  const cleanChoices = [
+    { key: `increasing`, text: `Increasing line (m > 0: as x increases, y increases)` },
+    { key: `decreasing`, text: `Decreasing line (m < 0: as x increases, y decreases)` },
+    { key: `constant`, text: `Constant / horizontal line (m = 0: as x increases, y does not change)` }
+  ];
+
+  const contexts = {
+    foundations: `Analyze the sign of the slope in the equation below to determine whether the line is increasing, decreasing, or constant.`,
+    intermediate: `A linear model is given in ${form === `stats` ? `statistics regression form (y = b + mx)` : `slope-intercept form (y = mx + b)`}. Determine the direction of the relationship as x increases.`
+  };
+
+  return {
+    skillId: 3,
+    tier: tier === `foundations` ? `Foundations` : `Intermediate`,
+    inputType: `choice`,
+    prompt: contexts[tier],
+    equationBox: {
+      eq: eqStr,
+      sub: `Identify the coefficient of x first, then check whether m > 0, m < 0, or m = 0.`
+    },
+    choicePrompt: `Which direction describes this linear relationship?`,
+    choices: cleanChoices,
+    evaluate: function(ans) {
+      if (!ans.choice) {
+        return { valid: false, message: `Please select Increasing, Decreasing, or Constant.` };
+      }
+      const correct = ans.choice === dirKey;
+      let misconception = ``;
+      if (!correct) {
+        if (m > 0 && b < 0 && ans.choice === `decreasing`) {
+          misconception = `Negative Intercept Trap: A negative y-intercept (b = ${fmtNum(b)}) only tells you where the line starts below zero on the y-axis. Direction is controlled strictly by the slope m = ${fmtNum(m)} > 0, so the line rises (increasing)!`;
+        } else if (m < 0 && b > 0 && form === `stats` && ans.choice === `increasing`) {
+          misconception = `Statistics Form Order Alert: Because the equation is written as y = b + mx (${eqStr}), the first number (${fmtNum(b)}) is the y-intercept, NOT the slope. Look at the x-term: its slope is m = ${fmtNum(m)} < 0, making the line decrease.`;
+        } else if (m === 0) {
+          misconception = `Zero Slope Alert: There is no x-term in ${eqStr}, which means m = 0. The y-value stays fixed at ${fmtNum(b)} for every x.`;
+        } else {
+          misconception = `Slope Sign Alert: Check the sign directly in front of the x-coefficient: m = ${fmtNum(m)}.`;
+        }
+      }
+
+      const diagGraph = buildGraphSvg({
+        fourQuad: true,
+        xMin: -6, xMax: 6,
+        yMin: Math.min(-12, Math.floor(b - 12)),
+        yMax: Math.max(12, Math.ceil(b + 12)),
+        xStep: 2,
+        yStep: Math.abs(b) > 20 ? 10 : 5,
+        lines: [{ m: m, b: b, color: `var(--data-1)`, label: eqStr }],
+        points: [{ x: 0, y: b, color: `var(--data-2)`, label: `b = ${fmtNum(b)}` }],
+        ariaLabel: `Graph of ${eqStr} showing ${dirKey} direction`
+      });
+
+      return {
+        valid: true,
+        correct: correct,
+        misconception: misconception,
+        diagnosticGraph: diagGraph,
+        summary: `${eqStr} represents ${dirKey === `constant` ? `a constant (horizontal)` : `an ${dirKey}`} line because m = ${fmtNum(m)}.`,
+        steps: [
+          `Extract the slope (the coefficient of x): m = ${fmtNum(m)}.`,
+          m > 0
+            ? `Since ${fmtNum(m)} > 0 (positive), y increases as x increases — the line slopes upward from left to right.`
+            : (m < 0
+              ? `Since ${fmtNum(m)} < 0 (negative), y decreases as x increases — the line slopes downward from left to right.`
+              : `Since m = 0, y stays constant at ${fmtNum(b)} regardless of x — the line is horizontal.`)
+        ]
+      };
+    }
+  };
+}
+
+// SKILL 4: Slope Magnitude & Steepness Comparison (|m|)
+function generateSkill4(tierSetting) {
+  const tier = resolveVariantTier(tierSetting);
+
+  let mA, mB, bA, bB, formA, formB;
+  if (tier === `foundations`) {
+    // Positive slopes or clear pairs
+    const pairs = [
+      [0.5, 2],
+      [0.4, 1.5],
+      [1.2, 3],
+      [-0.5, -2.5],
+      [3.5, 1.25]
+    ];
+    const p = pick(pairs);
+    if (Math.random() < 0.5) { mA = p[0]; mB = p[1]; } else { mA = p[1]; mB = p[0]; }
+    bA = randInt(1, 8);
+    bB = randInt(1, 8);
+    formA = `algebra`;
+    formB = `algebra`;
+  } else {
+    // Intermediate: deliberately include negative slope with larger |m|
+    const pairs = [
+      [-3.5, 2],
+      [1.5, -2.8],
+      [-4, 2.5],
+      [-0.8, -2.4],
+      [1.2, -3.2]
+    ];
+    const p = pick(pairs);
+    if (Math.random() < 0.5) { mA = p[0]; mB = p[1]; } else { mA = p[1]; mB = p[0]; }
+    bA = randInt(4, 20);
+    bB = randInt(4, 20);
+    formA = pick([`algebra`, `stats`]);
+    formB = pick([`algebra`, `stats`]);
+  }
+
+  const eqA = fmtEq(mA, bA, formA);
+  const eqB = fmtEq(mB, bB, formB);
+  const absA = Math.abs(mA);
+  const absB = Math.abs(mB);
+  const steeper = absA > absB ? `A` : `B`;
+
+  return {
+    skillId: 4,
+    tier: tier === `foundations` ? `Foundations` : `Intermediate`,
+    inputType: `steepness`,
+    prompt: `Compare the steepness (magnitude of rate of change) of <strong>Line A</strong> and <strong>Line B</strong>. Compute <span class="math-display">|m|</span> for each line, then identify which line is steeper.`,
+    compareModels: [
+      { label: `Line A`, eq: eqA, desc: formA === `stats` ? `Stats form (y = b + mx)` : `Algebra form (y = mx + b)` },
+      { label: `Line B`, eq: eqB, desc: formB === `stats` ? `Stats form (y = b + mx)` : `Algebra form (y = mx + b)` }
+    ],
+    subquestions: [
+      { id: `absA`, label: `|m| for Line A`, hint: `Absolute value of Line A's slope` },
+      { id: `absB`, label: `|m| for Line B`, hint: `Absolute value of Line B's slope` }
+    ],
+    choicePrompt: `Which line has the steeper graph (faster rate of change)?`,
+    choices: [
+      { key: `A`, text: `Line A is steeper (larger |m|)` },
+      { key: `B`, text: `Line B is steeper (larger |m|)` }
+    ],
+    evaluate: function(ans) {
+      const uAbsA = parseNumericInput(ans.absA);
+      const uAbsB = parseNumericInput(ans.absB);
+      if (Number.isNaN(uAbsA) || Number.isNaN(uAbsB) || !ans.choice) {
+        return { valid: false, message: `Please enter |m| for both lines and select which line is steeper.` };
+      }
+
+      const absOk = approxEqual(uAbsA, absA, 0.01) && approxEqual(uAbsB, absB, 0.01);
+      const choiceOk = ans.choice === steeper;
+      const correct = absOk && choiceOk;
+
+      let misconception = ``;
+      if (!correct) {
+        if (uAbsA < 0 || uAbsB < 0) {
+          misconception = `Absolute Value Sign Alert: |m| measures distance from 0, so it is never negative. For example, |${fmtNum(mA)}| = ${absA}.`;
+        } else if (!choiceOk && ((mA < 0 && steeper === `A`) || (mB < 0 && steeper === `B`))) {
+          misconception = `Magnitude vs. Sign Alert: A common trap is thinking a positive slope is always steeper than a negative slope. Steepness depends on |m| (how fast y changes per unit of x), not whether it rises or falls: |${fmtNum(mA)}| = ${absA} vs. |${fmtNum(mB)}| = ${absB}.`;
+        } else if (approxEqual(uAbsA, Math.abs(bA), 0.01) || approxEqual(uAbsB, Math.abs(bB), 0.01)) {
+          misconception = `Intercept vs. Slope Alert: Remember to extract the slope m (the coefficient multiplying x), not the y-intercept b!`;
+        }
+      }
+
+      const allYs = [mA * -5 + bA, mA * 5 + bA, mB * -5 + bB, mB * 5 + bB, bA, bB];
+      const yMin = Math.floor(Math.min.apply(null, allYs) / 5) * 5;
+      const yMax = Math.ceil(Math.max.apply(null, allYs) / 5) * 5;
+
+      const diagGraph = buildGraphSvg({
+        fourQuad: true,
+        xMin: -5, xMax: 5,
+        yMin: Math.min(-10, yMin), yMax: Math.max(10, yMax),
+        xStep: 1, yStep: Math.max(5, Math.round((yMax - yMin) / 6 / 5) * 5 || 5),
+        xLabelEvery: 1, yLabelEvery: 1,
+        lines: [
+          { m: mA, b: bA, color: `var(--data-1)`, label: `Line A` },
+          { m: mB, b: bB, color: `var(--data-2)`, label: `Line B`, labelOffsetY: 16 }
+        ],
+        ariaLabel: `Comparison graph of Line A and Line B`
+      });
+
+      return {
+        valid: true,
+        correct: correct,
+        misconception: misconception,
+        diagnosticGraph: diagGraph,
+        summary: `Line ${steeper} is steeper because |m_A| = ${absA} and |m_B| = ${absB} (${Math.max(absA, absB)} > ${Math.min(absA, absB)}).`,
+        steps: [
+          `Find the slope of Line A: m_A = ${fmtNum(mA)}, so |m_A| = ${absA}.`,
+          `Find the slope of Line B: m_B = ${fmtNum(mB)}, so |m_B| = ${absB}.`,
+          `Compare magnitudes: ${Math.max(absA, absB)} > ${Math.min(absA, absB)}, so Line ${steeper} changes more per 1-unit step in x and appears steeper on the graph.`
+        ]
+      };
+    }
+  };
+}
+
+// SKILL 5: Constructing Linear Models & Calculating Predictions
+function generateSkill5(tierSetting) {
+  const tier = resolveVariantTier(tierSetting);
+
+  if (tier === 'foundations') {
+    // Given starting value b and rate m, build y = mx + b and predict at xTarget
+    const scenarios = [
+      {
+        title: `Taxi Ride Cost`,
+        story: (m, b, xT) => `A taxi ride costs <strong>${fmtSignedMoney(b)}</strong> to start plus <strong>${fmtSignedMoney(m)}</strong> per mile. Write a linear model <span class="math-display">y = mx + b</span> for total cost <em>y</em> (in dollars) after <em>x</em> miles, then predict the cost for <strong>${xT} miles</strong>.`,
+        mPool: [2.25, 2.5, 3, 3.25],
+        bPool: [4, 5, 6, 7.5],
+        xT: randInt(6, 14),
+        xTitle: `Distance, x (miles)`,
+        yTitle: `Total cost, y (dollars)`,
+        unit: `dollars`
+      },
+      {
+        title: `Catering Service Invoice`,
+        story: (m, b, xT) => `A catering company charges a <strong>${fmtSignedMoney(b)}</strong> setup fee plus <strong>${fmtSignedMoney(m)}</strong> per guest. Model total cost <em>y</em> for <em>x</em> guests, then predict the cost for <strong>${xT} guests</strong>.`,
+        mPool: [12, 14.5, 16, 18],
+        bPool: [45, 60, 75, 90],
+        xT: randInt(8, 15),
+        xTitle: `Number of guests, x`,
+        yTitle: `Total cost, y (dollars)`,
+        unit: `dollars`
+      },
+      {
+        title: `Draining Rain Barrel`,
+        story: (m, b, xT) => `A rain barrel starts with <strong>${b} gallons</strong> of water and drains at a steady rate of <strong>${Math.abs(m)} gallons per minute</strong>. Model remaining water <em>y</em> after <em>x</em> minutes (remember sign of rate!), then predict the water left after <strong>${xT} minutes</strong>.`,
+        mPool: [-2.5, -3, -3.5, -4],
+        bPool: [55, 60, 72, 80],
+        xT: randInt(6, 12),
+        xTitle: `Time, x (minutes)`,
+        yTitle: `Water remaining, y (gallons)`,
+        unit: `gallons`
+      }
+    ];
+
+    const sc = pick(scenarios);
+    const m = pick(sc.mPool);
+    const b = pick(sc.bPool);
+    const xT = sc.xT;
+    const yPred = roundTo(m * xT + b, 2);
+
+    return {
+      skillId: 5,
+      tier: `Foundations`,
+      inputType: `model_and_predict`,
+      prompt: sc.story(m, b, xT),
+      subquestions: [
+        { id: `m`, label: `Slope / Rate of change (m)`, hint: `Include negative sign if decreasing` },
+        { id: `b`, label: `Starting value / y-intercept (b)`, hint: `Value when x = 0` },
+        { id: `pred`, label: `Predicted y at x = ${xT} (${sc.unit})`, hint: `Round to two decimal places if needed` }
+      ],
+      evaluate: function(ans) {
+        const um = parseNumericInput(ans.m);
+        const ub = parseNumericInput(ans.b);
+        const up = parseNumericInput(ans.pred);
+        if (Number.isNaN(um) || Number.isNaN(ub) || Number.isNaN(up)) {
+          return { valid: false, message: `Please enter numeric values for m, b, and the prediction.` };
+        }
+        const correct = approxEqual(um, m, 0.01) && approxEqual(ub, b, 0.01) && approxEqual(up, yPred, 0.02);
+        let misconception = ``;
+        if (!correct) {
+          if (approxEqual(um, b, 0.01) && approxEqual(ub, m, 0.01)) {
+            misconception = `Rate vs. Starting Value Swap Alert: The recurring per-unit rate is the slope m = ${fmtNum(m)}, while the one-time initial value is the y-intercept b = ${fmtNum(b)}.`;
+          } else if (m < 0 && approxEqual(um, Math.abs(m), 0.01)) {
+            misconception = `Decay Sign Alert: Because the quantity is draining/decreasing, the slope must be negative: m = ${fmtNum(m)}.`;
+          } else if (approxEqual(um, m, 0.01) && approxEqual(ub, b, 0.01) && !approxEqual(up, yPred, 0.02)) {
+            misconception = `Prediction Substitution Alert: You got the model right (${fmtEq(m, b, `algebra`)}), so check your order of operations when substituting x = ${xT}: multiply ${fmtNum(m)} × ${xT} first, then add ${fmtNum(b)}.`;
+          }
+        }
+
+        const yMax = Math.ceil((Math.max(b, yPred) + 10) / 10) * 10;
+        const diagGraph = buildGraphSvg({
+          fourQuad: false,
+          xMin: 0, xMax: xT + 2,
+          yMin: 0, yMax: yMax,
+          xStep: Math.max(1, Math.ceil((xT + 2) / 6)),
+          yStep: Math.max(5, Math.round(yMax / 5 / 5) * 5 || 10),
+          xTitle: sc.xTitle,
+          yTitle: sc.yTitle,
+          lines: [{ m: m, b: b, color: `var(--data-1)`, label: fmtEq(m, b, `algebra`) }],
+          guides: [{ x: xT, y: yPred }],
+          points: [
+            { x: 0, y: b, color: `var(--data-2)`, label: `(0, ${fmtNum(b)})` },
+            { x: xT, y: yPred, color: `var(--data-1)`, label: `(${xT}, ${fmtNum(yPred)})` }
+          ],
+          ariaLabel: `Linear model graph showing y-intercept and prediction at x = ${xT}`
+        });
+
+        return {
+          valid: true,
+          correct: correct,
+          misconception: misconception,
+          diagnosticGraph: diagGraph,
+          summary: `Model: ${fmtEq(m, b, `algebra`)}. Predicted value at x = ${xT}: ${fmtNum(yPred)} ${sc.unit}.`,
+          steps: [
+            `Identify the rate of change: m = ${fmtNum(m)} ${sc.unit} per unit of x.`,
+            `Identify the initial value at x = 0: b = ${fmtNum(b)}.`,
+            `Write the equation: ${fmtEq(m, b, `algebra`)}.`,
+            `Substitute x = ${xT}: y = (${fmtNum(m)})(${xT}) + ${fmtNum(b)} = ${fmtNum(roundTo(m * xT, 2))} + ${fmtNum(b)} = ${fmtNum(yPred)}.`
+          ]
+        };
+      }
+    };
+  }
+
+  // Intermediate: Given rate of change m AND an ordered pair (x1, y1), derive b and predict at xT
+  const intScenarios = [
+    {
+      story: (m, x1, y1, xT) => `A cloud storage plan charges a constant rate of <strong>$${m} per terabyte</strong> plus a fixed monthly account fee. When using <strong>${x1} terabytes</strong>, the total bill is <strong>$${y1}</strong> (ordered pair (${x1}, ${y1})). Derive the linear model <span class="math-display">y = mx + b</span>, then predict the bill for <strong>${xT} terabytes</strong>.`,
+      mPool: [3.5, 4, 4.5, 5],
+      bPool: [8, 12, 15, 18],
+      x1Pool: [3, 4, 5],
+      xT: randInt(7, 10),
+      xTitle: `Storage used, x (TB)`,
+      yTitle: `Monthly bill, y (dollars)`,
+      unit: `dollars`
+    },
+    {
+      story: (m, x1, y1, xT) => `A candle burns down at a constant rate of <strong>${Math.abs(m)} inches per hour</strong> (rate of change <span class="math-display">m = ${fmtNum(m)}</span>). After <strong>${x1} hours</strong>, the candle is <strong>${y1} inches</strong> tall. Find its original height <em>b</em> at 0 hours, and predict its height after <strong>${xT} hours</strong>.`,
+      mPool: [-0.5, -0.6, -0.75, -0.8],
+      bPool: [9, 10, 11, 12],
+      x1Pool: [2, 3, 4],
+      xT: randInt(6, 9),
+      xTitle: `Burn time, x (hours)`,
+      yTitle: `Candle height, y (inches)`,
+      unit: `inches`
+    },
+    {
+      story: (m, x1, y1, xT) => `A tutoring account grows by <strong>$${m} per session</strong> added to an initial deposit. After <strong>${x1} sessions</strong>, the balance is <strong>$${y1}</strong>. Find the initial deposit <em>b</em>, write the model, and predict the balance after <strong>${xT} sessions</strong>.`,
+      mPool: [25, 30, 35],
+      bPool: [40, 50, 75],
+      x1Pool: [3, 4, 5],
+      xT: randInt(7, 10),
+      xTitle: `Sessions, x`,
+      yTitle: `Total balance, y (dollars)`,
+      unit: `dollars`
+    }
+  ];
+
+  const sc = pick(intScenarios);
+  const m = pick(sc.mPool);
+  const b = pick(sc.bPool);
+  const x1 = pick(sc.x1Pool);
+  const y1 = roundTo(m * x1 + b, 2);
+  const xT = sc.xT;
+  const yPred = roundTo(m * xT + b, 2);
+
+  return {
+    skillId: 5,
+    tier: `Intermediate`,
+    inputType: `model_and_predict`,
+    prompt: sc.story(m, x1, y1, xT),
+    subquestions: [
+      { id: `m`, label: `Slope (m)`, hint: `Rate of change with correct sign` },
+      { id: `b`, label: `y-intercept (b)`, hint: `Solve b = y₁ − m·x₁` },
+      { id: `pred`, label: `Predicted y at x = ${xT} (${sc.unit})`, hint: `Round to two decimal places if needed` }
+    ],
+    evaluate: function(ans) {
+      const um = parseNumericInput(ans.m);
+      const ub = parseNumericInput(ans.b);
+      const up = parseNumericInput(ans.pred);
+      if (Number.isNaN(um) || Number.isNaN(ub) || Number.isNaN(up)) {
+        return { valid: false, message: `Please enter numeric values for m, b, and the predicted value.` };
+      }
+      const correct = approxEqual(um, m, 0.01) && approxEqual(ub, b, 0.02) && approxEqual(up, yPred, 0.02);
+      let misconception = ``;
+      if (!correct) {
+        if (approxEqual(ub, y1, 0.02)) {
+          misconception = `Ordered Pair vs. Intercept Alert: (${x1}, ${y1}) is NOT the y-intercept because x = ${x1}, not 0. Substitute (${x1}, ${y1}) and m = ${fmtNum(m)} into y = mx + b to solve for b = ${y1} − (${fmtNum(m)})(${x1}) = ${fmtNum(b)}.`;
+        } else if (approxEqual(ub, roundTo(y1 + m * x1, 2), 0.02)) {
+          misconception = `Solving-for-b Sign Alert: Remember b = y₁ − m·x₁ (subtract m·x₁ from y₁, rather than adding it).`;
+        } else if (m < 0 && approxEqual(um, Math.abs(m), 0.01)) {
+          misconception = `Negative Rate Alert: Because the height decreases over time, the slope must be negative: m = ${fmtNum(m)}.`;
+        }
+      }
+
+      const yMax = Math.ceil((Math.max(b, y1, yPred) * 1.15) / 2) * 2;
+      const diagGraph = buildGraphSvg({
+        fourQuad: false,
+        xMin: 0, xMax: xT + 1,
+        yMin: 0, yMax: yMax,
+        xStep: Math.max(1, Math.ceil((xT + 1) / 6)),
+        yStep: Math.max(2, Math.round(yMax / 5)),
+        xTitle: sc.xTitle,
+        yTitle: sc.yTitle,
+        lines: [{ m: m, b: b, color: `var(--data-1)`, label: fmtEq(m, b, `algebra`) }],
+        guides: [{ x: x1, y: y1 }, { x: xT, y: yPred }],
+        points: [
+          { x: 0, y: b, color: `var(--data-2)`, label: `b = ${fmtNum(b)}` },
+          { x: x1, y: y1, color: `var(--data-3)`, label: `(${x1}, ${y1})` },
+          { x: xT, y: yPred, color: `var(--data-1)`, label: `(${xT}, ${fmtNum(yPred)})` }
+        ],
+        ariaLabel: `Derived linear model showing starting value, given point, and prediction`
+      });
+
+      return {
+        valid: true,
+        correct: correct,
+        misconception: misconception,
+        diagnosticGraph: diagGraph,
+        summary: `Equation: ${fmtEq(m, b, `algebra`)}. Predicted value at x = ${xT}: ${fmtNum(yPred)} ${sc.unit}.`,
+        steps: [
+          `Identify the given slope: m = ${fmtNum(m)}.`,
+          `Substitute (${x1}, ${y1}) and m = ${fmtNum(m)} into y = mx + b: ${y1} = (${fmtNum(m)})(${x1}) + b.`,
+          `Solve for b: b = ${y1} − (${fmtNum(roundTo(m * x1, 2))}) = ${fmtNum(b)}.`,
+          `Write the model ${fmtEq(m, b, `algebra`)}, then evaluate at x = ${xT}: y = (${fmtNum(m)})(${xT}) + ${fmtNum(b)} = ${fmtNum(yPred)}.`
+        ]
+      };
+    }
+  };
+}
+
+// SKILL 6: Comparative Analysis of Two Linear Models
+function generateSkill6(tierSetting) {
+  const tier = resolveVariantTier(tierSetting);
+
+  // Plan A has lower starting value bA, higher rate mA
+  // Plan B has higher starting value bB, lower rate mB
+  const scenarios = [
+    {
+      title: `Two Streaming & Data Plans`,
+      xLabel: `months`,
+      yLabel: `total cost ($)`,
+      bA: randInt(8, 15), mA: pick([3, 3.5, 4]),
+      bB: randInt(24, 35), mB: pick([1, 1.5, 2]),
+      evalX: randInt(9, 14)
+    },
+    {
+      title: `Two Fitness Club Memberships`,
+      xLabel: `months`,
+      yLabel: `total cost ($)`,
+      bA: randInt(10, 20), mA: pick([35, 40, 45]),
+      bB: randInt(60, 90), mB: pick([20, 25]),
+      evalX: randInt(5, 8)
+    },
+    {
+      title: `Two Scooter Rental Services`,
+      xLabel: `minutes`,
+      yLabel: `total fee ($)`,
+      bA: 1, mA: 0.45,
+      bB: 4, mB: 0.20,
+      evalX: randInt(15, 24)
+    }
+  ];
+
+  const sc = pick(scenarios);
+  // Randomize which is Plan A vs Plan B so Plan A isn't always the steeper one
+  const swapOrder = Math.random() < 0.5;
+  const planA = swapOrder ? { m: sc.mB, b: sc.bB } : { m: sc.mA, b: sc.bA };
+  const planB = swapOrder ? { m: sc.mA, b: sc.bA } : { m: sc.mB, b: sc.bB };
+
+  // Form mix: foundations uses mostly stats/algebra clearly; intermediate mixes stats & algebra
+  const formA = tier === `foundations` ? `stats` : pick([`stats`, `algebra`]);
+  const formB = tier === `foundations` ? `stats` : (formA === `stats` ? `algebra` : `stats`);
+
+  const eqA = fmtEq(planA.m, planA.b, formA);
+  const eqB = fmtEq(planB.m, planB.b, formB);
+
+  const greaterStart = planA.b > planB.b ? `A` : `B`;
+  const greaterRate = Math.abs(planA.m) > Math.abs(planB.m) ? `A` : `B`;
+
+  const valA = roundTo(planA.m * sc.evalX + planA.b, 2);
+  const valB = roundTo(planB.m * sc.evalX + planB.b, 2);
+  const greaterAtX = valA > valB ? `A` : `B`;
+  const maxValAtX = Math.max(valA, valB);
+
+  return {
+    skillId: 6,
+    tier: tier === `foundations` ? `Foundations` : `Intermediate`,
+    inputType: `compare_two`,
+    prompt: `Compare the two linear plans below for <strong>${sc.title}</strong>, where <em>x</em> is ${sc.xLabel} and <em>y</em> is ${sc.yLabel}.`,
+    compareModels: [
+      { label: `Plan A`, eq: eqA, desc: formA === `stats` ? `y = b + mx` : `y = mx + b` },
+      { label: `Plan B`, eq: eqB, desc: formB === `stats` ? `y = b + mx` : `y = mx + b` }
+    ],
+    evalX: sc.evalX,
+    xLabel: sc.xLabel,
+    yLabel: sc.yLabel,
+    evaluate: function(ans) {
+      const uVal = parseNumericInput(ans.valAtX);
+      if (!ans.startChoice || !ans.rateChoice || !ans.evalChoice || Number.isNaN(uVal)) {
+        return { valid: false, message: `Please answer all three comparison questions and enter the value at x = ${sc.evalX}.` };
+      }
+      const startOk = ans.startChoice === greaterStart;
+      const rateOk = ans.rateChoice === greaterRate;
+      const evalChoiceOk = ans.evalChoice === greaterAtX;
+      const valOk = approxEqual(uVal, maxValAtX, 0.02);
+      const correct = startOk && rateOk && evalChoiceOk && valOk;
+
+      let misconception = ``;
+      if (!correct) {
+        if (!startOk && !rateOk) {
+          misconception = `Mixed-Form Order Alert: Always identify the slope m from the x-term and the starting value b from the constant term — do not just compare the first number in each equation!`;
+        } else if (startOk && rateOk && !evalChoiceOk) {
+          misconception = `Crossover Alert: Even though Plan ${greaterStart} starts higher at x = 0, Plan ${greaterRate} grows faster and overtakes it before x = ${sc.evalX}! Always plug x = ${sc.evalX} into BOTH equations.`;
+        } else if (!valOk) {
+          misconception = `Evaluation Arithmetic Alert: Check your substitution at x = ${sc.evalX}: Plan A gives ${fmtNum(valA)} and Plan B gives ${fmtNum(valB)}.`;
+        }
+      }
+
+      const xMaxPlot = Math.ceil(sc.evalX * 1.2);
+      const yMaxPlot = Math.ceil(Math.max(planA.m * xMaxPlot + planA.b, planB.m * xMaxPlot + planB.b) * 1.1 / 10) * 10;
+
+      const diagGraph = buildGraphSvg({
+        fourQuad: false,
+        xMin: 0, xMax: xMaxPlot,
+        yMin: 0, yMax: Math.max(10, yMaxPlot),
+        xStep: Math.max(1, Math.ceil(xMaxPlot / 6)),
+        yStep: Math.max(5, Math.round(Math.max(10, yMaxPlot) / 5 / 5) * 5 || 10),
+        xTitle: `x (${sc.xLabel})`,
+        yTitle: `y (${sc.yLabel})`,
+        lines: [
+          { m: planA.m, b: planA.b, color: `var(--data-1)`, label: `Plan A` },
+          { m: planB.m, b: planB.b, color: `var(--data-2)`, label: `Plan B`, labelOffsetY: 16 }
+        ],
+        points: [
+          { x: sc.evalX, y: valA, color: `var(--data-1)`, label: `A(${sc.evalX}, ${fmtNum(valA)})` },
+          { x: sc.evalX, y: valB, color: `var(--data-2)`, label: `B(${sc.evalX}, ${fmtNum(valB)})`, dy: 16 }
+        ],
+        ariaLabel: `Comparison graph of Plan A and Plan B through x = ${xMaxPlot}`
+      });
+
+      return {
+        valid: true,
+        correct: correct,
+        misconception: misconception,
+        diagnosticGraph: diagGraph,
+        summary: `Plan ${greaterStart} has the greater starting value; Plan ${greaterRate} has the greater rate of change; at x = ${sc.evalX}, Plan ${greaterAtX} is higher at ${fmtNum(maxValAtX)}.`,
+        steps: [
+          `Compare starting values (y-intercepts at x = 0): Plan A starts at ${fmtNum(planA.b)} vs. Plan B at ${fmtNum(planB.b)} → Plan ${greaterStart} has the greater starting value.`,
+          `Compare rates of change (slopes): Plan A rate is ${fmtNum(planA.m)} vs. Plan B rate is ${fmtNum(planB.m)} → Plan ${greaterRate} has the greater rate of change.`,
+          `Evaluate both at x = ${sc.evalX}: Plan A = ${fmtNum(planA.m)}(${sc.evalX}) + ${fmtNum(planA.b)} = ${fmtNum(valA)}; Plan B = ${fmtNum(planB.m)}(${sc.evalX}) + ${fmtNum(planB.b)} = ${fmtNum(valB)}.`,
+          `At x = ${sc.evalX}, Plan ${greaterAtX} has the greater value (${fmtNum(maxValAtX)}).`
+        ]
+      };
+    }
+  };
+}
+
+function generateProblemForSkill(skillId, tierSetting) {
+  switch (skillId) {
+    case 1: return generateSkill1(tierSetting);
+    case 2: return generateSkill2(tierSetting);
+    case 3: return generateSkill3(tierSetting);
+    case 4: return generateSkill4(tierSetting);
+    case 5: return generateSkill5(tierSetting);
+    case 6: return generateSkill6(tierSetting);
+    default: return generateSkill1(tierSetting);
+  }
+}
+
+function createMixedSet() {
+  const chosenSkills = shuffle([1, 2, 3, 4, 5, 6]).slice(0, 5);
+  return chosenSkills.map(sid => ({
+    problem: generateProblemForSkill(sid, appState.tier),
+    answered: false,
+    userAnswer: {},
+    evaluation: null
+  }));
+}
+
+// =========================================================================
+// STATE PERSISTENCE (notebookAppApi)
+// =========================================================================
+
+async function saveAppState() {
+  if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+  try {
+    await window.notebookAppApi.setAppState({
+      mode: appState.mode,
+      tier: appState.tier,
+      activeSkillId: appState.activeSkillId,
+      progress: appState.progress
+    });
+  } catch (err) {
+    // Silent fallback in sandbox
+  }
+}
+
+async function initApp() {
+  // Initialize default data synchronously before any await so UI never sees empty state
+  appState.mixedSet = createMixedSet();
+  appState.mixedIndex = 0;
+  appState.mixedComplete = false;
+  appState.drillProblem = generateProblemForSkill(appState.activeSkillId, appState.tier);
+  appState.drillAnswered = false;
+  appState.drillUserAnswer = {};
+  appState.drillEvaluation = null;
+
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        let tierOrModeChanged = false;
+        if (saved.mode === 'mixed' || saved.mode === 'drill') appState.mode = saved.mode;
+        if (saved.tier === 'all' || saved.tier === 'foundations' || saved.tier === 'intermediate') {
+          if (saved.tier !== appState.tier) {
+            appState.tier = saved.tier;
+            tierOrModeChanged = true;
+          }
+        }
+        if (saved.activeSkillId >= 1 && saved.activeSkillId <= 6) {
+          if (saved.activeSkillId !== appState.activeSkillId) {
+            appState.activeSkillId = saved.activeSkillId;
+            tierOrModeChanged = true;
+          }
+        }
+        if (saved.progress && saved.progress.bySkill) {
+          appState.progress = saved.progress;
+        }
+        if (tierOrModeChanged) {
+          appState.mixedSet = createMixedSet();
+          appState.drillProblem = generateProblemForSkill(appState.activeSkillId, appState.tier);
+        }
+      }
+    }
+  } catch (err) {
+    // Start fresh if storage unavailable
+  }
+
+  const tierSelect = document.getElementById(`tier-select`);
+  if (tierSelect) tierSelect.value = appState.tier;
+
+  renderAll();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+// =========================================================================
+// INTERACTION HANDLERS (hoisted function declarations)
+// =========================================================================
+
+function switchMode(newMode) {
+  appState.mode = newMode;
+  renderAll();
+  saveAppState();
+}
+
+function changeTier(newTier) {
+  appState.tier = newTier;
+  if (appState.mode === 'drill') {
+    appState.drillProblem = generateProblemForSkill(appState.activeSkillId, appState.tier);
+    appState.drillAnswered = false;
+    appState.drillUserAnswer = {};
+    appState.drillEvaluation = null;
+  } else {
+    appState.mixedSet = createMixedSet();
+    appState.mixedIndex = 0;
+    appState.mixedComplete = false;
+  }
+  renderAll();
+  saveAppState();
+}
+
+function selectDrillSkill(skillId) {
+  appState.activeSkillId = skillId;
+  appState.drillProblem = generateProblemForSkill(skillId, appState.tier);
+  appState.drillAnswered = false;
+  appState.drillUserAnswer = {};
+  appState.drillEvaluation = null;
+  renderAll();
+  saveAppState();
+}
+
+function goToMixedQuestion(idx) {
+  if (idx < 0 || idx >= appState.mixedSet.length) return;
+  appState.mixedComplete = false;
+  appState.mixedIndex = idx;
+  renderAll();
+}
+
+function startNewMixedSet() {
+  appState.mixedSet = createMixedSet();
+  appState.mixedIndex = 0;
+  appState.mixedComplete = false;
+  renderAll();
+}
+
+function nextDrillProblem() {
+  appState.drillProblem = generateProblemForSkill(appState.activeSkillId, appState.tier);
+  appState.drillAnswered = false;
+  appState.drillUserAnswer = {};
+  appState.drillEvaluation = null;
+  renderAll();
+}
+
+function handleChoiceChange(name, value) {
+  const container = document.getElementById(`problem-stage`);
+  if (!container) return;
+  const radios = container.querySelectorAll(`input[name="${name}"]`);
+  for (let i = 0; i < radios.length; i++) {
+    const label = radios[i].closest(`.choice-option`);
+    if (label) {
+      if (radios[i].value === value) {
+        label.classList.add(`is-selected`);
+      } else {
+        label.classList.remove(`is-selected`);
+      }
+    }
+  }
+}
+
+function readCurrentAnswers(problem) {
+  const ans = {};
+  if (problem.inputType === `pair` || problem.inputType === `model_and_predict`) {
+    for (let i = 0; i < problem.subquestions.length; i++) {
+      const sq = problem.subquestions[i];
+      const inp = document.getElementById(`input-${sq.id}`);
+      ans[sq.id] = inp ? inp.value : ``;
+    }
+  } else if (problem.inputType === `choice`) {
+    const sel = document.querySelector(`input[name="main-choice"]:checked`);
+    ans.choice = sel ? sel.value : ``;
+  } else if (problem.inputType === `mixed_value_and_choice`) {
+    const inp = document.getElementById(`input-${problem.numInput.id}`);
+    ans[problem.numInput.id] = inp ? inp.value : ``;
+    const sel = document.querySelector(`input[name="main-choice"]:checked`);
+    ans.choice = sel ? sel.value : ``;
+  } else if (problem.inputType === `steepness`) {
+    for (let i = 0; i < problem.subquestions.length; i++) {
+      const sq = problem.subquestions[i];
+      const inp = document.getElementById(`input-${sq.id}`);
+      ans[sq.id] = inp ? inp.value : ``;
+    }
+    const sel = document.querySelector(`input[name="main-choice"]:checked`);
+    ans.choice = sel ? sel.value : ``;
+  } else if (problem.inputType === `compare_two`) {
+    const sSel = document.querySelector(`input[name="startChoice"]:checked`);
+    const rSel = document.querySelector(`input[name="rateChoice"]:checked`);
+    const eSel = document.querySelector(`input[name="evalChoice"]:checked`);
+    const vInp = document.getElementById(`input-valAtX`);
+    ans.startChoice = sSel ? sSel.value : ``;
+    ans.rateChoice = rSel ? rSel.value : ``;
+    ans.evalChoice = eSel ? eSel.value : ``;
+    ans.valAtX = vInp ? vInp.value : ``;
+  }
+  return ans;
+}
+
+function submitCurrentAnswer(evt) {
+  if (evt) evt.preventDefault();
+
+  const isMixed = appState.mode === `mixed`;
+  const entry = isMixed ? appState.mixedSet[appState.mixedIndex] : null;
+  const problem = isMixed ? entry.problem : appState.drillProblem;
+  const alreadyAnswered = isMixed ? entry.answered : appState.drillAnswered;
+
+  if (!problem || alreadyAnswered) return;
+
+  const ans = readCurrentAnswers(problem);
+  const result = problem.evaluate(ans);
+
+  const msgEl = document.getElementById(`form-validation-msg`);
+  if (!result.valid) {
+    if (msgEl) {
+      msgEl.hidden = false;
+      msgEl.textContent = result.message;
+    }
+    return;
+  }
+  if (msgEl) msgEl.hidden = true;
+
+  // Record mastery stats
+  const stat = appState.progress.bySkill[problem.skillId];
+  if (stat) {
+    stat.attempts += 1;
+    if (result.correct) stat.correct += 1;
+  }
+
+  if (isMixed) {
+    entry.answered = true;
+    entry.userAnswer = ans;
+    entry.evaluation = result;
+  } else {
+    appState.drillAnswered = true;
+    appState.drillUserAnswer = ans;
+    appState.drillEvaluation = result;
+  }
+
+  renderAll();
+  saveAppState();
+}
+
+function advanceMixedOrFinish() {
+  if (appState.mixedIndex < appState.mixedSet.length - 1) {
+    appState.mixedIndex += 1;
+    renderAll();
+    return;
+  }
+
+  // All 5 questions viewed -> check if all answered
+  const allAnswered = appState.mixedSet.every(item => item.answered);
+  if (!allAnswered) {
+    const firstUnanswered = appState.mixedSet.findIndex(item => !item.answered);
+    if (firstUnanswered >= 0) {
+      appState.mixedIndex = firstUnanswered;
+      renderAll();
+      return;
+    }
+  }
+
+  const score = appState.mixedSet.filter(item => item.evaluation && item.evaluation.correct).length;
+  appState.progress.mixedSetsCompleted += 1;
+  appState.progress.lastMixedScore = score;
+  appState.mixedComplete = true;
+  renderAll();
+  saveAppState();
+}
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Click again to confirm reset`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Reset Progress`;
+  appState.progress = createEmptyProgress();
+  renderAll();
+  saveAppState();
+}
+
+// =========================================================================
+// RENDERERS
+// =========================================================================
+
+function renderAll() {
+  const btnMixed = document.getElementById(`btn-mode-mixed`);
+  const btnDrill = document.getElementById(`btn-mode-drill`);
+  const skillPicker = document.getElementById(`skill-picker-container`);
+  const mixedProgress = document.getElementById(`mixed-progress-container`);
+
+  if (btnMixed) btnMixed.setAttribute(`aria-pressed`, appState.mode === `mixed` ? `true` : `false`);
+  if (btnDrill) btnDrill.setAttribute(`aria-pressed`, appState.mode === `drill` ? `true` : `false`);
+
+  if (skillPicker) skillPicker.hidden = appState.mode !== `drill`;
+  if (mixedProgress) mixedProgress.hidden = appState.mode !== `mixed`;
+
+  if (appState.mode === `drill`) {
+    if (!appState.drillProblem) {
+      appState.drillProblem = generateProblemForSkill(appState.activeSkillId, appState.tier);
+    }
+    renderSkillGrid();
+    renderProblemStage(appState.drillProblem, appState.drillAnswered, appState.drillUserAnswer, appState.drillEvaluation, false);
+  } else {
+    if (!Array.isArray(appState.mixedSet) || appState.mixedSet.length === 0) {
+      appState.mixedSet = createMixedSet();
+      appState.mixedIndex = 0;
+      appState.mixedComplete = false;
+    }
+    if (appState.mixedIndex < 0 || appState.mixedIndex >= appState.mixedSet.length) {
+      appState.mixedIndex = 0;
+    }
+    renderMixedProgress();
+    if (appState.mixedComplete) {
+      renderMixedSummary();
+    } else {
+      const item = appState.mixedSet[appState.mixedIndex];
+      if (item && item.problem) {
+        renderProblemStage(item.problem, item.answered, item.userAnswer, item.evaluation, true);
+      }
+    }
+  }
+
+  renderMasteryPanel();
+}
+
+function renderSkillGrid() {
+  const grid = document.getElementById(`skill-grid`);
+  if (!grid) return;
+
+  let html = ``;
+  for (let i = 0; i < SKILLS.length; i++) {
+    const sk = SKILLS[i];
+    const stat = appState.progress.bySkill[sk.id] || { correct: 0, attempts: 0 };
+    const pct = stat.attempts > 0 ? Math.round((stat.correct / stat.attempts) * 100) : null;
+    const isActive = sk.id === appState.activeSkillId;
+    html += `
+      <button type="button" class="skill-card-btn ${isActive ? `is-active` : ``}" onclick="selectDrillSkill(${sk.id})">
+        <div class="skill-card-top">
+          <span class="step-badge">${sk.id}</span>
+          <span class="skill-meta">${pct !== null ? `${pct}% (${stat.correct}/${stat.attempts})` : `Ready`}</span>
+        </div>
+        <span class="skill-card-title">${escapeHtml(sk.shortTitle)}</span>
+      </button>
+    `;
+  }
+  grid.innerHTML = html;
+}
+
+function renderMixedProgress() {
+  const stepsEl = document.getElementById(`mixed-steps`);
+  const headingEl = document.getElementById(`mixed-status-heading`);
+  const subEl = document.getElementById(`mixed-status-sub`);
+  if (!stepsEl || !headingEl || !subEl) return;
+
+  const answeredCount = appState.mixedSet.filter(i => i.answered).length;
+  const correctCount = appState.mixedSet.filter(i => i.evaluation && i.evaluation.correct).length;
+
+  headingEl.textContent = appState.mixedComplete
+    ? `Mixed Set Complete — Score: ${correctCount} / 5`
+    : `Question ${appState.mixedIndex + 1} of 5`;
+  subEl.textContent = `${answeredCount} of 5 answered · Covers 5 distinct Module 2 targets`;
+
+  let html = ``;
+  for (let i = 0; i < appState.mixedSet.length; i++) {
+    const item = appState.mixedSet[i];
+    let cls = `mixed-step-pill`;
+    if (!appState.mixedComplete && i === appState.mixedIndex) cls += ` is-current`;
+    else if (item.answered && item.evaluation && item.evaluation.correct) cls += ` is-correct`;
+    else if (item.answered) cls += ` is-wrong`;
+    html += `<button type="button" class="${cls}" onclick="goToMixedQuestion(${i})" aria-label="Go to question ${i + 1}">${i + 1}</button>`;
+  }
+  stepsEl.innerHTML = html;
+}
+
+function renderProblemStage(problem, answered, userAnswer, evaluation, isMixed) {
+  const stage = document.getElementById(`problem-stage`);
+  if (!stage || !problem) return;
+
+  const skillMeta = SKILLS.find(s => s.id === problem.skillId);
+  const badgeNum = isMixed ? (appState.mixedIndex + 1) : problem.skillId;
+
+  let html = `
+    <div class="problem-header">
+      <span class="problem-kicker">
+        <span class="step-badge">${badgeNum}</span>
+        <span>${escapeHtml(skillMeta ? skillMeta.fullTitle : `Module 2 Skill`)}</span>
+      </span>
+      <span class="problem-tier-tag">${escapeHtml(problem.tier)}</span>
+    </div>
+    <p class="problem-prompt">${problem.prompt}</p>
+  `;
+
+  if (problem.equationBox) {
+    html += `
+      <div class="equation-box">
+        <span>${escapeHtml(problem.equationBox.eq)}</span>
+        <span class="equation-box-sub">${escapeHtml(problem.equationBox.sub)}</span>
+      </div>
+    `;
+  }
+
+  if (problem.compareModels) {
+    html += `<div class="compare-cards">`;
+    for (let i = 0; i < problem.compareModels.length; i++) {
+      const m = problem.compareModels[i];
+      html += `
+        <div class="compare-model-card ${i === 1 ? `is-model-b` : ``}">
+          <div class="compare-model-label">${escapeHtml(m.label)}</div>
+          <div class="compare-model-eq">${escapeHtml(m.eq)}</div>
+          <div class="compare-model-desc">${escapeHtml(m.desc)}</div>
+        </div>
+      `;
+    }
+    html += `</div>`;
+  }
+
+  if (problem.graphHtml) {
+    html += `
+      <div class="graph-container">
+        <h3 class="graph-title">${escapeHtml(problem.graphTitle)}</h3>
+        <p class="graph-caption">${escapeHtml(problem.graphCaption)}</p>
+        <div class="graph-svg-wrap">${problem.graphHtml}</div>
+      </div>
+    `;
+  }
+
+  // Answer Form
+  html += `<form class="answer-form" onsubmit="submitCurrentAnswer(event)">`;
+
+  const disAttr = answered ? `disabled` : ``;
+  const saved = userAnswer || {};
+
+  if (problem.inputType === `pair` || problem.inputType === `model_and_predict`) {
+    html += `<div class="input-row">`;
+    for (let i = 0; i < problem.subquestions.length; i++) {
+      const sq = problem.subquestions[i];
+      const val = saved[sq.id] !== undefined ? escapeHtml(saved[sq.id]) : ``;
+      html += `
+        <div class="input-group">
+          <label for="input-${sq.id}" class="field-label">${escapeHtml(sq.label)}</label>
+          <span class="field-hint">${escapeHtml(sq.hint)}</span>
+          <input id="input-${sq.id}" type="text" inputmode="decimal" class="text-input" value="${val}" ${disAttr} autocomplete="off">
+        </div>
+      `;
+    }
+    html += `</div>`;
+  } else if (problem.inputType === `choice`) {
+    html += `
+      <div class="subquestion-block">
+        <span class="field-label">${problem.choicePrompt}</span>
+        <div class="choice-list">
+          ${renderChoicesHtml(`main-choice`, problem.choices, saved.choice, answered)}
+        </div>
+      </div>
+    `;
+  } else if (problem.inputType === `mixed_value_and_choice`) {
+    const sq = problem.numInput;
+    const val = saved[sq.id] !== undefined ? escapeHtml(saved[sq.id]) : ``;
+    html += `
+      <div class="subquestion-block">
+        <div class="input-group">
+          <label for="input-${sq.id}" class="field-label">${escapeHtml(sq.label)}</label>
+          <span class="field-hint">${escapeHtml(sq.hint)}</span>
+          <input id="input-${sq.id}" type="text" inputmode="decimal" class="text-input" value="${val}" ${disAttr} autocomplete="off">
+        </div>
+      </div>
+      <div class="subquestion-block">
+        <span class="field-label">${problem.choicePrompt}</span>
+        <div class="choice-list">
+          ${renderChoicesHtml(`main-choice`, problem.choices, saved.choice, answered)}
+        </div>
+      </div>
+    `;
+  } else if (problem.inputType === `steepness`) {
+    html += `<div class="subquestion-block"><div class="input-row">`;
+    for (let i = 0; i < problem.subquestions.length; i++) {
+      const sq = problem.subquestions[i];
+      const val = saved[sq.id] !== undefined ? escapeHtml(saved[sq.id]) : ``;
+      html += `
+        <div class="input-group">
+          <label for="input-${sq.id}" class="field-label">${escapeHtml(sq.label)}</label>
+          <span class="field-hint">${escapeHtml(sq.hint)}</span>
+          <input id="input-${sq.id}" type="text" inputmode="decimal" class="text-input" value="${val}" ${disAttr} autocomplete="off">
+        </div>
+      `;
+    }
+    html += `</div></div>
+      <div class="subquestion-block">
+        <span class="field-label">${problem.choicePrompt}</span>
+        <div class="choice-list">
+          ${renderChoicesHtml(`main-choice`, problem.choices, saved.choice, answered)}
+        </div>
+      </div>
+    `;
+  } else if (problem.inputType === `compare_two`) {
+    const abChoices = [
+      { key: `A`, text: `Plan A` },
+      { key: `B`, text: `Plan B` }
+    ];
+    const vVal = saved.valAtX !== undefined ? escapeHtml(saved.valAtX) : ``;
+    html += `
+      <div class="subquestion-block">
+        <span class="field-label">1. Which plan has the greater starting value (y-intercept)?</span>
+        <div class="choice-list">
+          ${renderChoicesHtml(`startChoice`, abChoices, saved.startChoice, answered)}
+        </div>
+      </div>
+      <div class="subquestion-block">
+        <span class="field-label">2. Which plan has the greater rate of change (slope)?</span>
+        <div class="choice-list">
+          ${renderChoicesHtml(`rateChoice`, abChoices, saved.rateChoice, answered)}
+        </div>
+      </div>
+      <div class="subquestion-block">
+        <span class="field-label">3. At x = ${problem.evalX} ${escapeHtml(problem.xLabel)}, which plan has the greater ${escapeHtml(problem.yLabel)} — and what is that value?</span>
+        <div class="choice-list" style="margin-bottom: var(--space-md);">
+          ${renderChoicesHtml(`evalChoice`, abChoices, saved.evalChoice, answered)}
+        </div>
+        <div class="input-group">
+          <label for="input-valAtX" class="field-label">Greater value at x = ${problem.evalX}</label>
+          <span class="field-hint">Substitute x = ${problem.evalX} into both equations</span>
+          <input id="input-valAtX" type="text" inputmode="decimal" class="text-input" value="${vVal}" ${disAttr} autocomplete="off">
+        </div>
+      </div>
+    `;
+  }
+
+  html += `<p id="form-validation-msg" class="validation-msg" hidden></p>`;
+
+  html += `<div class="action-row">`;
+  if (!answered) {
+    html += `<button type="submit" class="button">Check Answer</button>`;
+  } else if (isMixed) {
+    const allDone = appState.mixedSet.every(item => item.answered);
+    const nextLabel = (appState.mixedIndex === 4 || allDone) ? `View Set Score & Review` : `Next Question (Question ${appState.mixedIndex + 2} of 5)`;
+    html += `<button type="button" class="button" onclick="advanceMixedOrFinish()">${nextLabel}</button>`;
+  } else {
+    html += `<button type="button" class="button" onclick="nextDrillProblem()">Next Randomized Problem</button>`;
+  }
+
+  if (!isMixed && !answered) {
+    html += `<button type="button" class="button button--secondary" onclick="nextDrillProblem()">New Numbers</button>`;
+  }
+  html += `</div></form>`;
+
+  // Diagnostic Feedback Panel
+  if (answered && evaluation) {
+    html += renderFeedbackHtml(evaluation);
+  }
+
+  stage.innerHTML = html;
+}
+
+function renderChoicesHtml(groupName, choices, selectedValue, disabled) {
+  let html = ``;
+  for (let i = 0; i < choices.length; i++) {
+    const c = choices[i];
+    const isSel = selectedValue === c.key;
+    html += `
+      <label class="choice-option ${isSel ? `is-selected` : ``}">
+        <input type="radio" name="${groupName}" value="${escapeHtml(c.key)}" ${isSel ? `checked` : ``} ${disabled ? `disabled` : ``} onchange="handleChoiceChange('${groupName}', '${escapeHtml(c.key)}')">
+        <span class="choice-text">${escapeHtml(c.text)}</span>
+      </label>
+    `;
+  }
+  return html;
+}
+
+function renderFeedbackHtml(evaluation) {
+  const isWrong = !evaluation.correct;
+  let html = `
+    <div class="feedback-panel" aria-live="polite">
+      <div class="verdict-banner ${isWrong ? `is-incorrect` : ``}">
+        <h3 class="verdict-title">${evaluation.correct ? `Correct` : `Needs Revision`}</h3>
+        <p class="verdict-summary">${escapeHtml(evaluation.summary)}</p>
+      </div>
+  `;
+
+  if (isWrong && evaluation.misconception) {
+    html += `
+      <div class="misconception-alert">
+        <div class="misconception-kicker">Misconception Alert</div>
+        <p class="misconception-text">${escapeHtml(evaluation.misconception)}</p>
+      </div>
+    `;
+  }
+
+  html += `
+      <div class="steps-panel">
+        <h4 class="steps-title">Step-by-Step Diagnostic Solution</h4>
+        <ol class="step-list">
+  `;
+
+  for (let i = 0; i < evaluation.steps.length; i++) {
+    html += `
+      <li class="step-item">
+        <span class="step-badge">${i + 1}</span>
+        <span class="step-body">${escapeHtml(evaluation.steps[i])}</span>
+      </li>
+    `;
+  }
+
+  html += `</ol></div>`;
+
+  if (evaluation.diagnosticGraph) {
+    html += `
+      <div class="graph-container">
+        <h4 class="graph-title">Visual Verification</h4>
+        <p class="graph-caption">Inspect the slope, y-intercept, and key points on the coordinate plane.</p>
+        <div class="graph-svg-wrap">${evaluation.diagnosticGraph}</div>
+      </div>
+    `;
+  }
+
+  html += `</div>`;
+  return html;
+}
+
+function renderMixedSummary() {
+  const stage = document.getElementById(`problem-stage`);
+  if (!stage) return;
+
+  const total = appState.mixedSet.length;
+  const correctCount = appState.mixedSet.filter(i => i.evaluation && i.evaluation.correct).length;
+  const pct = Math.round((correctCount / total) * 100);
+  const meetsBenchmark = pct >= 80;
+
+  let rowsHtml = ``;
+  for (let i = 0; i < appState.mixedSet.length; i++) {
+    const item = appState.mixedSet[i];
+    const sk = SKILLS.find(s => s.id === item.problem.skillId);
+    const ok = item.evaluation && item.evaluation.correct;
+    rowsHtml += `
+      <tr>
+        <td><strong>#${i + 1}</strong></td>
+        <td>${escapeHtml(sk ? sk.shortTitle : ``)}<br><span class="field-hint" style="margin:0;">${escapeHtml(item.problem.tier)}</span></td>
+        <td>${ok ? `<span class="status-text-pass">Correct</span>` : `<span class="status-text-fail">Needs Review</span>`}</td>
+        <td><button type="button" class="button button--secondary" style="min-height:36px; padding: var(--space-xs) var(--space-sm);" onclick="goToMixedQuestion(${i})">Inspect Steps</button></td>
+      </tr>
+    `;
+  }
+
+  stage.innerHTML = `
+    <div class="summary-panel">
+      <div>
+        <h2 class="section-heading">Mixed Warm-Up Set Results</h2>
+        <p class="problem-prompt" style="margin-bottom:0;">
+          ${meetsBenchmark
+            ? `Strong work — your score meets the MATH 017 80% module proficiency target.`
+            : `Review the diagnostic steps for any missed skills below, or launch targeted drills before retrying.`}
+        </p>
+      </div>
+
+      <div class="summary-kpi-grid">
+        <div class="inset-kpi ${meetsBenchmark ? `is-passing` : `is-below`}">
+          <div class="inset-kpi-label">Warm-Up Score</div>
+          <div class="inset-kpi-value">${correctCount} / ${total} (${pct}%)</div>
+          <div class="inset-kpi-sub">${meetsBenchmark ? `Meets 80% benchmark` : `Below 80% target`}</div>
+        </div>
+        <div class="inset-kpi">
+          <div class="inset-kpi-label">Sets Completed</div>
+          <div class="inset-kpi-value">${appState.progress.mixedSetsCompleted}</div>
+          <div class="inset-kpi-sub">Saved to session log</div>
+        </div>
+      </div>
+
+      <table class="review-table">
+        <thead>
+          <tr>
+            <th>Q#</th>
+            <th>Module 2 Target Skill</th>
+            <th>Result</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+        </tbody>
+      </table>
+
+      <div class="action-row">
+        <button type="button" class="button" onclick="startNewMixedSet()">Start New 5-Question Mixed Set</button>
+        <button type="button" class="button button--secondary" onclick="switchMode('drill')">Open Targeted Skill Drills</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderMasteryPanel() {
+  const overallPctEl = document.getElementById(`mastery-overall-pct`);
+  const overallBarEl = document.getElementById(`mastery-overall-bar`);
+  const listEl = document.getElementById(`mastery-skill-list`);
+  if (!overallPctEl || !overallBarEl || !listEl) return;
+
+  let totalCorrect = 0;
+  let totalAttempts = 0;
+  let listHtml = ``;
+
+  for (let i = 0; i < SKILLS.length; i++) {
+    const sk = SKILLS[i];
+    const stat = appState.progress.bySkill[sk.id] || { correct: 0, attempts: 0 };
+    totalCorrect += stat.correct;
+    totalAttempts += stat.attempts;
+    const pct = stat.attempts > 0 ? Math.round((stat.correct / stat.attempts) * 100) : null;
+    listHtml += `
+      <div class="mastery-row">
+        <span class="mastery-skill-name">${sk.id}. ${escapeHtml(sk.shortTitle)}</span>
+        <span class="mastery-stat">${pct !== null ? `${pct}% (${stat.correct}/${stat.attempts})` : `0/0`}</span>
+      </div>
+    `;
+  }
+
+  const overallPct = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+  overallPctEl.textContent = `${overallPct}% (${totalCorrect}/${totalAttempts})`;
+  overallBarEl.style.width = `${overallPct}%`;
+  if (overallPct >= 80 && totalAttempts > 0) {
+    overallBarEl.classList.add(`is-mastered`);
+  } else {
+    overallBarEl.classList.remove(`is-mastered`);
+  }
+  listEl.innerHTML = listHtml;
+}
+
+// Start application
+initApp();
+</script>
+</body>
+</html>
